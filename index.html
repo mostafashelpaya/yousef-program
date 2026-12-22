@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="program-revision" content="per-set-rest-v2">
 <meta name="theme-color" content="#0b0e13">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0e13'/%3E%3Cpath d='M9 16.5l5 5 9-10' stroke='%2312b981' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -92,21 +93,30 @@ h1 .ar{display:block;font-size:clamp(15px,2.6vw,18px);color:var(--tx2);font-weig
 .tag{flex:0 0 auto;font-size:11.5px;color:var(--ac);background:rgba(18,185,129,.1);border:1px solid rgba(18,185,129,.25);
   border-radius:999px;padding:4px 10px;white-space:nowrap;font-weight:600}
 .tag.rest{color:var(--gold);background:rgba(231,211,174,.08);border-color:rgba(231,211,174,.22)}
-.sets{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px;align-items:center}
-.set{
-  width:40px;height:40px;border-radius:11px;border:1px solid var(--line2);background:#0f141b;color:var(--tx2);
-  font-size:13.5px;font-weight:650;cursor:pointer;transition:all .16s;display:flex;align-items:center;justify-content:center
-}
-.set:hover{border-color:#3a4552;color:var(--tx)}
-.set.on{background:linear-gradient(180deg,rgba(18,185,129,.9),rgba(15,157,110,.9));border-color:transparent;color:#04120c;box-shadow:0 6px 16px -8px rgba(18,185,129,.8)}
-.ex-f{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
-.ex-r{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
-.wt{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--tx3)}
-.wt input{
-  width:78px;background:#0d1218;border:1px solid var(--line2);color:var(--tx);border-radius:9px;
-  padding:8px 10px;font-size:13px;font-family:inherit;font-variant-numeric:tabular-nums
-}
-.wt input:focus{outline:none;border-color:rgba(18,185,129,.6);box-shadow:0 0 0 3px rgba(18,185,129,.1)}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin-top:12px}
+.setlog{margin:13px 0 0;font-size:12.5px;color:var(--tx2)}
+.setlog .ar,.old-weight .ar,.rest-line .ar,.rest-note .ar{display:block;color:var(--tx2);font-size:12px;text-align:left}
+.setrow{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px 6px;align-items:end;border:1px solid var(--line);background:#0f141b;border-radius:12px;padding:7px}
+.setnum{grid-column:1/-1;font-size:12px;color:var(--tx2);font-weight:650;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.setnum bdi{color:var(--tx2);font-weight:500}
+.set{width:44px;height:44px;border-radius:9px;border:1px solid var(--line2);background:#111922;color:var(--tx2);font-size:18px;cursor:pointer}
+.set:hover{border-color:#63756f;color:var(--tx)}
+.set.on{background:var(--ac);border-color:transparent;color:#04120c}
+.wt{display:block;min-width:0}
+.wt input{width:100%;min-width:0;height:44px;background:#0d1218;border:1px solid var(--line2);color:var(--tx);border-radius:9px;padding:5px;font-size:16px;font-family:inherit;font-variant-numeric:tabular-nums}
+.wt input::placeholder{font-size:12px;color:var(--tx2)}
+.wt input:focus,.set:focus-visible,.rest-action:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.old-weight{font-size:12px;color:var(--gold);margin:8px 0 0}
+.ex-f{display:grid;gap:10px;margin-top:12px}
+.rest-line{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:10px;color:var(--tx2);font-size:12.5px}
+.rest-line p{margin:0}
+.rest-action{min-height:44px;min-width:65px;font-family:inherit;cursor:pointer}
+.rest-action:hover{border-color:var(--gold)}
+.rest-action small{display:block;color:inherit;font-size:10px;font-weight:500}
+.ex-f .vid{justify-self:start}
+.timer .tinfo{min-width:0;overflow-wrap:anywhere}
+.timer .tinfo [lang=ar]{display:block;color:var(--tx2);text-align:left}
+.rest-note a{color:var(--ac);text-underline-offset:3px}
 .vid{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--tx2);text-decoration:none;
   border:1px solid var(--line2);border-radius:10px;padding:8px 12px;transition:all .16s;background:#0f141b}
 .vid:hover{color:var(--tx);border-color:rgba(18,185,129,.5);background:rgba(18,185,129,.07)}
@@ -169,7 +179,10 @@ h1 .ar{display:block;font-size:clamp(15px,2.6vw,18px);color:var(--tx2);font-weig
   .ex-r{margin-left:0;width:100%}
   .stats{grid-template-columns:1fr 1fr}
   header.top{flex-direction:column;gap:12px}
-  .set{width:38px;height:38px}
+  .timer{gap:8px;padding:10px}
+  .timer .num{min-width:60px;font-size:22px}
+  .timer button{padding:8px}
+  .rest-line{gap:8px}
 }
 </style>
 </head>
@@ -217,7 +230,12 @@ h1 .ar{display:block;font-size:clamp(15px,2.6vw,18px);color:var(--tx2);font-weig
   <ul>
     <li><b>Warm up 5–8 min:</b> 3 min easy cardio, then arm circles, shoulder dislocates with a band, hip circles, 10 slow bodyweight squats, 1 easy set of the first exercise.</li>
     <li><b>Reps in the range:</b> pick a weight where the last 2 reps are hard but your form stays clean. When you hit the top of the range on every set, add 2.5 kg (upper body) or 5 kg (lower body) next time. For bodyweight moves, add 1 rep per set, and move to the harder variation when you hit the top.</li>
-    <li><b>Rest</b> is the number on each card; the timer starts when you tap a set. On the big lifts, take the full rest.</li>
+    <li class="rest-note"><b>Logging and rest:</b> Enter the weight for each set, then tap its check after lifting. The app times rest between sets, then switches to the next exercise after the final set. No timer after the last exercise.
+      <span class="ar" lang="ar" dir="rtl">اكتب وزن كل مجموعة، ولما تخلص علّم عليها. العداد بيحسب الراحة بين المجموعات، وبعد آخر مجموعة بيحسب الراحة للتمرين اللي بعده. مفيش عداد بعد آخر تمرين.</span></li>
+    <li class="rest-note"><b>Take extra time if you need it.</b> Tap +15s if your breathing or technique hasn't recovered. The gap between exercises includes setup; take extra time for warm-up sets when needed. For a one-sided exercise, do both sides before starting rest.
+      <span class="ar" lang="ar" dir="rtl">زوّد ١٥ ثانية لو نفسك لسه عالي أو الحركة مش مظبوطة. الراحة بين التمارين تشمل تجهيز الأدوات، وخد وقت زيادة لو محتاج مجموعات إحماء. في تمرين الناحية الواحدة، خلّص الناحيتين قبل الراحة.</span></li>
+    <li class="rest-note">Evidence: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11349676/" target="_blank" rel="noopener">muscle growth review</a> · <a href="https://link.springer.com/article/10.1007/s40279-017-0788-x" target="_blank" rel="noopener">strength review</a>. The exercise-to-exercise times are practical starting points, not fixed research cutoffs.
+      <span class="ar" lang="ar" dir="rtl">المصادر عن الراحة بين المجموعات. الأوقات بين التمارين مقترحة للتجهيز واستعادة النفس، مش أرقام ثابتة من الأبحاث.</span></li>
     <li><b>Never train to failure</b> in your first months. Leave one clean rep in the tank.</li>
     <li><b>Sleep 7–8 h and eat enough protein</b> (about 1.6 g per kg of bodyweight a day) — that is what turns the training into muscle.</li>
     <li class="ar">الأسابيع الفردية = Week A، والزوجية = Week B، بنفس الترتيب. لو فاتك يوم، كمّل من اليوم اللي بعده وما تعيدش الأسبوع من الأول.</li>
@@ -258,178 +276,196 @@ var KEY = "ms_yousef_v1";
 var D = [
  { id:"d1", name:"Upper A", ar:"علوي أ", focus:"Pull-up strength, chest, back, shoulders",
    A:[
-    {n:"Pull-Up", ar:"عقلة", sets:4, reps:"3–5", rest:120, q:"pull up proper form tutorial",
+    {n:"Pull-Up", ar:"عقلة", sets:4, reps:"3–5", pace:"pull", q:"pull up proper form tutorial",
      cue:"From a dead hang, pull your chest toward the bar and lower for 2 seconds. Band or 3-second negatives if you can't get 3 clean reps.",
      arc:"من التعليق الكامل، اسحب صدرك ناحية البار وانزل في ثانيتين. استخدم استك أو نيجاتيف بطيء لو مش قادر على ٣ عدّات نظيفة."},
-    {n:"Barbell Bench Press", ar:"بنش برس بالبار", sets:4, reps:"8–10", rest:150, q:"barbell bench press form tutorial",
+    {n:"Barbell Bench Press", ar:"بنش برس بالبار", sets:4, reps:"8–10", pace:"heavy", q:"barbell bench press form tutorial",
      cue:"Feet planted, shoulder blades pinched, bar to mid-chest, press slightly back. Use a spotter or the safety pins.",
      arc:"الرجلين ثابتة، الكتف مشدود، البار لنص الصدر، واطلع لفوق وانت راجع شوية لورا. استخدم مساعد أو أمان البار."},
-    {n:"Seated Cable Row", ar:"سحب أرضي بالكيبل", sets:3, reps:"10–12", rest:90, q:"seated cable row form tutorial",
+    {n:"Seated Cable Row", ar:"سحب أرضي بالكيبل", sets:3, reps:"10–12", pace:"moderate", q:"seated cable row form tutorial",
      cue:"Chest up, pull the handle to your belly, squeeze, then let the shoulder blade travel forward.",
      arc:"صدرك مرفوع، اسحب المقبض لبطنك، اضغط لوح الكتف، وبعدين سيب الكتف يرجع لقدام."},
-    {n:"Dumbbell Shoulder Press", ar:"ضغط كتف بالدمبل", sets:3, reps:"10–12", rest:90, q:"dumbbell shoulder press seated form",
+    {n:"Dumbbell Shoulder Press", ar:"ضغط كتف بالدمبل", sets:3, reps:"10–12", pace:"moderate", q:"dumbbell shoulder press seated form",
      cue:"Seated with back support, press up without arching hard, elbows slightly in front of the body.",
      arc:"وانت قاعد وضهرك مسنود، اطلع لفوق من غير تقويس زيادة، الكوع شوية قدام الجسم."},
-    {n:"Parallel Bar Dips", ar:"متوازي", sets:3, reps:"6–10", rest:90, q:"parallel bar dips beginner assisted",
+    {n:"Parallel Bar Dips", ar:"متوازي", sets:3, reps:"6–10", pace:"assisted", q:"parallel bar dips beginner assisted",
      cue:"Lean slightly forward, lower until the upper arm is parallel to the floor. Use the assisted machine or a band if needed.",
      arc:"ميّل جسمك لقدام شوية، انزل لحد ما العضد يبقى موازي للأرض. استخدم الجهاز المساعد أو استك لو محتاج."},
-    {n:"Face Pull", ar:"فيس بول", sets:2, reps:"15", rest:60, q:"face pull cable form tutorial",
+    {n:"Face Pull", ar:"فيس بول", sets:2, reps:"15", pace:"iso", q:"face pull cable form tutorial",
      cue:"Rope at face height, pull toward your forehead and open the hands. Light weight, slow.",
      arc:"الحبل في مستوى الوش، اسحب ناحية جبهتك وافتح الإيد. وزن خفيف وبطيء."}
    ],
    B:[
-    {n:"Chin-Up", ar:"عقلة بقبضة سفلية", sets:4, reps:"3–5", rest:120, q:"chin up form tutorial beginner",
+    {n:"Chin-Up", ar:"عقلة بقبضة سفلية", sets:4, reps:"3–5", pace:"pull", q:"chin up form tutorial beginner",
      cue:"Palms facing you. Same rule as the pull-up: 3 clean reps minimum, otherwise band or negatives.",
      arc:"الكفوف ناحيتك. نفس قاعدة العقلة: ٣ عدّات نظيفة على الأقل، وإلا استك أو نيجاتيف."},
-    {n:"Incline Dumbbell Press", ar:"بنش مائل بالدمبل", sets:4, reps:"8–10", rest:120, q:"incline dumbbell press form",
+    {n:"Incline Dumbbell Press", ar:"بنش مائل بالدمبل", sets:4, reps:"8–10", pace:"heavy", q:"incline dumbbell press form",
      cue:"Bench at about 30°, dumbbells at chest level, press up and slightly together.",
      arc:"البنش على ٣٠ درجة تقريبًا، الدمبل في مستوى الصدر، واطلع لفوق وقربهم شوية."},
-    {n:"Lat Pulldown", ar:"سحب أمامي", sets:3, reps:"10–12", rest:90, q:"lat pulldown form tutorial",
+    {n:"Lat Pulldown", ar:"سحب أمامي", sets:3, reps:"10–12", pace:"moderate", q:"lat pulldown form tutorial",
      cue:"Pull the bar to your upper chest, elbows down and back. No swinging.",
      arc:"اسحب البار لأعلى صدرك، الكوع لتحت ولورا. من غير ما تتزحلق بجسمك."},
-    {n:"Dumbbell Lateral Raise", ar:"رفرفة جانبية بالدمبل", sets:3, reps:"12–15", rest:60, q:"dumbbell lateral raise form",
+    {n:"Dumbbell Lateral Raise", ar:"رفرفة جانبية بالدمبل", sets:3, reps:"12–15", pace:"iso", q:"dumbbell lateral raise form",
      cue:"Small weight, lead with the elbows to shoulder height, no shrug.",
      arc:"وزن صغير، اطلع بالكوع لحد مستوى الكتف، من غير ما ترفع كتفك."},
-    {n:"Push-Up", ar:"ضغط", sets:3, reps:"12–20", rest:75, q:"push up perfect form tutorial",
+    {n:"Push-Up", ar:"ضغط", sets:3, reps:"12–20", pace:"push", q:"push up perfect form tutorial",
      cue:"Body in one line, hands under the chest, chest to a fist off the floor. Slow down.",
      arc:"جسمك على خط واحد، الإيد تحت الصدر، انزل لحد قبضة من الأرض. انزل بهدوء."},
-    {n:"Cable Curl", ar:"بايسبس كيبل", sets:3, reps:"10–12", rest:60, q:"cable biceps curl form",
+    {n:"Cable Curl", ar:"بايسبس كيبل", sets:3, reps:"10–12", pace:"iso", q:"cable biceps curl form",
      cue:"Elbows pinned to your sides, no swinging, control the way down.",
      arc:"الكوع ثابت في جنبك، من غير تزحلق، واتحكم في النزول."}
    ]},
  { id:"d2", name:"Lower A", ar:"سفلي أ", focus:"Squat pattern, hamstrings, calves, core",
    A:[
-    {n:"Goblet Squat", ar:"سكوات بالدمبل", sets:4, reps:"10–12", rest:120, q:"goblet squat form tutorial",
+    {n:"Goblet Squat", ar:"سكوات بالدمبل", sets:4, reps:"10–12", pace:"heavy", q:"goblet squat form tutorial",
      cue:"Dumbbell at the chest, sit down between your heels, knees follow the toes, chest up.",
      arc:"الدمبل على صدرك، انزل بين كعبيك، الركبة في اتجاه صوابع الرجل، والصدر مرفوع."},
-    {n:"Romanian Deadlift", ar:"ديدليفت روماني", sets:3, reps:"8–10", rest:120, q:"romanian deadlift dumbbell form",
+    {n:"Romanian Deadlift", ar:"ديدليفت روماني", sets:3, reps:"8–10", pace:"heavy", q:"romanian deadlift dumbbell form",
      cue:"Soft knees, push the hips back, bar or dumbbells close to the legs, stop when the hamstrings pull.",
      arc:"الركبة مرنة، زق الحوض لورا، الوزن قريب من رجلك، وقف لما تحس بشد في خلف الفخذ."},
-    {n:"Walking Lunge", ar:"لانجز مشي", sets:3, reps:"10 / leg", rest:90, q:"walking lunge form tutorial",
+    {n:"Walking Lunge", ar:"لانجز مشي", sets:3, reps:"10 / leg", pace:"legs", q:"walking lunge form tutorial",
      cue:"Long step, back knee toward the floor, front heel drives you up. Hold dumbbells when bodyweight is easy.",
      arc:"خطوة طويلة، الركبة الخلفية ناحية الأرض، واطلع بكعب الرجل اللي قدام. استخدم دمبل لما الجسم يبقى سهل."},
-    {n:"Seated Leg Curl", ar:"خلفي فخذ جلوس", sets:3, reps:"12–15", rest:75, q:"seated leg curl form",
+    {n:"Seated Leg Curl", ar:"خلفي فخذ جلوس", sets:3, reps:"12–15", pace:"legsIso", q:"seated leg curl form",
      cue:"Control the way back, don't let the weight snap your legs open.",
      arc:"اتحكم في الرجوع، ما تسيبش الوزن يفتح رجلك بسرعة."},
-    {n:"Standing Calf Raise", ar:"سمانة واقف", sets:3, reps:"15–20", rest:60, q:"standing calf raise form full range",
+    {n:"Standing Calf Raise", ar:"سمانة واقف", sets:3, reps:"15–20", pace:"iso", q:"standing calf raise form full range",
      cue:"Full stretch at the bottom, pause at the top, slow tempo.",
      arc:"شد كامل تحت، وقفة فوق، وحركة بطيئة."},
-    {n:"Hanging Knee Raise", ar:"رفع رجل معلق", sets:3, reps:"10–12", rest:60, q:"hanging knee raise form tutorial",
+    {n:"Hanging Knee Raise", ar:"رفع رجل معلق", sets:3, reps:"10–12", pace:"core", q:"hanging knee raise form tutorial",
      cue:"No swinging. Curl the knees to the chest, lower slowly.",
      arc:"من غير تزحلق. اضم ركبك لصدرك وانزل بهدوء."}
    ],
    B:[
-    {n:"Leg Press", ar:"ليج برس", sets:4, reps:"10–12", rest:120, q:"leg press proper form tutorial",
+    {n:"Leg Press", ar:"ليج برس", sets:4, reps:"10–12", pace:"heavy", q:"leg press proper form tutorial",
      cue:"Feet shoulder width, lower until the knee is about 90°, never round the lower back off the pad.",
      arc:"الرجلين بعرض الكتف، انزل لحد الركبة ٩٠ درجة تقريبًا، وما ترفعش ضهرك من المسند."},
-    {n:"Hip Thrust", ar:"هيب ثرست", sets:3, reps:"10–12", rest:90, q:"barbell hip thrust form tutorial",
+    {n:"Hip Thrust", ar:"هيب ثرست", sets:3, reps:"10–12", pace:"heavy", q:"barbell hip thrust form tutorial",
      cue:"Shoulders on the bench, chin tucked, drive through the heels, squeeze at the top for a second.",
      arc:"الكتف على البنش، اضغط بالكعب، واعصر في الآخر لمدة ثانية."},
-    {n:"Bulgarian Split Squat", ar:"سكوات بلغاري", sets:3, reps:"8–10 / leg", rest:90, q:"bulgarian split squat form beginner",
+    {n:"Bulgarian Split Squat", ar:"سكوات بلغاري", sets:3, reps:"8–10 / leg", pace:"legs", q:"bulgarian split squat form beginner",
      cue:"Back foot on a bench, front shin near vertical, hold a dumbbell in each hand.",
      arc:"رجل ورا على بنش، الساق اللي قدام عمودية تقريبًا، وامسك دمبل في كل إيد."},
-    {n:"Leg Extension", ar:"أمامي فخذ", sets:3, reps:"12–15", rest:75, q:"leg extension machine form",
+    {n:"Leg Extension", ar:"أمامي فخذ", sets:3, reps:"12–15", pace:"legsIso", q:"leg extension machine form",
      cue:"Pause at the top, slow on the way down.",
      arc:"وقفة فوق، وانزل بهدوء."},
-    {n:"Seated Calf Raise", ar:"سمانة جلوس", sets:3, reps:"15–20", rest:60, q:"seated calf raise form",
+    {n:"Seated Calf Raise", ar:"سمانة جلوس", sets:3, reps:"15–20", pace:"iso", q:"seated calf raise form",
      cue:"Slow reps, full range, hold the stretch for a second.",
      arc:"عدّات بطيئة، مدى كامل، وامسك الشد ثانية."},
-    {n:"Plank", ar:"بلانك", sets:3, reps:"30–45 sec", rest:60, q:"plank proper form tutorial",
+    {n:"Plank", ar:"بلانك", sets:3, reps:"30–45 sec", pace:"core", q:"plank proper form tutorial",
      cue:"Glutes and abs tight, hips level, breathe. Stop the set when the hips drop.",
      arc:"اشد الضهر والحوض، الجسم مستقيم، واتنفس. وقف السِت لما الحوض ينزل."}
    ]},
  { id:"d3", name:"Upper B", ar:"علوي ب", focus:"Second upper day — slightly different angles",
    A:[
-    {n:"Incline Barbell Press", ar:"بنش مائل بالبار", sets:4, reps:"8–10", rest:150, q:"incline barbell bench press form",
+    {n:"Incline Barbell Press", ar:"بنش مائل بالبار", sets:4, reps:"8–10", pace:"heavy", q:"incline barbell bench press form",
      cue:"30–45° bench, bar to the upper chest, elbows about 45° from the body.",
      arc:"البنش ٣٠–٤٥ درجة، البار لأعلى الصدر، والكوع حوالي ٤٥ درجة عن الجسم."},
-    {n:"Assisted Pull-Up", ar:"عقلة مساعدة", sets:4, reps:"6–8", rest:120, q:"assisted pull up machine form",
+    {n:"Assisted Pull-Up", ar:"عقلة مساعدة", sets:4, reps:"6–8", pace:"assisted", q:"assisted pull up machine form",
      cue:"Use the machine or a band and keep the same clean technique — this is your volume day for the pull-up.",
      arc:"استخدم الجهاز أو الاستك وبنفس التقنية النظيفة — ده يوم الحجم للعقلة."},
-    {n:"Chest-Supported Row", ar:"سحب مسند", sets:3, reps:"10–12", rest:90, q:"chest supported row form",
+    {n:"Chest-Supported Row", ar:"سحب مسند", sets:3, reps:"10–12", pace:"moderate", q:"chest supported row form",
      cue:"Chest glued to the pad, pull to the lower ribs, squeeze the mid-back.",
      arc:"صدرك ملزوق في المسند، اسحب لآخر الضلوع، واعصر وسط ضهرك."},
-    {n:"Cable Fly", ar:"تفتيح كيبل", sets:3, reps:"12–15", rest:60, q:"cable chest fly form tutorial",
+    {n:"Cable Fly", ar:"تفتيح كيبل", sets:3, reps:"12–15", pace:"iso", q:"cable chest fly form tutorial",
      cue:"Slight elbow bend, bring the hands together in front of the chest, feel the stretch.",
      arc:"لف الكوع شوية، قرّب الإيدين قدام صدرك، وحس بالشد."},
-    {n:"Dumbbell Shrug", ar:"ترابيس بالدمبل", sets:3, reps:"12–15", rest:60, q:"dumbbell shrug form",
+    {n:"Dumbbell Shrug", ar:"ترابيس بالدمبل", sets:3, reps:"12–15", pace:"iso", q:"dumbbell shrug form",
      cue:"Straight up, no rolling, pause at the top.",
      arc:"اطلع لفوق على طول، من غير لف، ووقف فوق."},
-    {n:"Overhead Triceps Extension", ar:"ترايسبس فوق الراس", sets:3, reps:"10–12", rest:60, q:"overhead triceps extension rope form",
+    {n:"Overhead Triceps Extension", ar:"ترايسبس فوق الراس", sets:3, reps:"10–12", pace:"iso", q:"overhead triceps extension rope form",
      cue:"Elbows stay close to the head, full stretch at the bottom.",
      arc:"الكوع جنب راسك، شد كامل تحت."}
    ],
    B:[
-    {n:"Machine Chest Press", ar:"بنش جهاز", sets:4, reps:"10–12", rest:120, q:"machine chest press form",
+    {n:"Machine Chest Press", ar:"بنش جهاز", sets:4, reps:"10–12", pace:"heavy", q:"machine chest press form",
      cue:"Handles at chest height, press without locking hard, control back.",
      arc:"المقابض في مستوى الصدر، ادفع من غير قفل شديد، واتحكم في الرجوع."},
-    {n:"Lat Pulldown (wide)", ar:"سحب أمامي واسع", sets:4, reps:"8–12", rest:90, q:"wide grip lat pulldown form",
+    {n:"Lat Pulldown (wide)", ar:"سحب أمامي واسع", sets:4, reps:"8–12", pace:"moderate", q:"wide grip lat pulldown form",
      cue:"Wide grip, bar to the collarbone, elbows down.",
      arc:"قبضة واسعة، البار لعضم الترقوة، الكوع لتحت."},
-    {n:"Single-Arm Dumbbell Row", ar:"سحب دمبل بذراع واحدة", sets:3, reps:"10–12 / arm", rest:75, q:"single arm dumbbell row form",
+    {n:"Single-Arm Dumbbell Row", ar:"سحب دمبل بذراع واحدة", sets:3, reps:"10–12 / arm", pace:"moderate", q:"single arm dumbbell row form",
      cue:"Flat back, pull the dumbbell to the hip, no twisting.",
      arc:"ضهرك مستقيم، اسحب الدمبل للجنب، من غير لف الجسم."},
-    {n:"Reverse Pec-Deck", ar:"دلتا خلفي جهاز", sets:3, reps:"12–15", rest:60, q:"reverse pec deck rear delt form",
+    {n:"Reverse Pec-Deck", ar:"دلتا خلفي جهاز", sets:3, reps:"12–15", pace:"iso", q:"reverse pec deck rear delt form",
      cue:"Light, lead with the elbows, squeeze the rear shoulder.",
      arc:"خفيف، اطلع بالكوع، واعصر الكتف الخلفي."},
-    {n:"Hammer Curl", ar:"هامر كيرل", sets:3, reps:"10–12", rest:60, q:"hammer curl form tutorial",
+    {n:"Hammer Curl", ar:"هامر كيرل", sets:3, reps:"10–12", pace:"iso", q:"hammer curl form tutorial",
      cue:"Thumbs up, elbows still, no swing.",
      arc:"الإبهام لفوق، الكوع ثابت، من غير تزحلق."},
-    {n:"Close-Grip Push-Up", ar:"ضغط ضيق", sets:3, reps:"10–15", rest:75, q:"close grip push up triceps form",
+    {n:"Close-Grip Push-Up", ar:"ضغط ضيق", sets:3, reps:"10–15", pace:"push", q:"close grip push up triceps form",
      cue:"Hands under the shoulders, elbows brush the ribs.",
      arc:"الإيد تحت الكتف، الكوع يلمس الجناب."}
    ]},
  { id:"d4", name:"Lower B", ar:"سفلي ب", focus:"Second lower day — glutes, quads, core",
    A:[
-    {n:"Back Squat or Hack Squat", ar:"سكوات خلفي أو هاك", sets:4, reps:"8–10", rest:150, q:"hack squat machine form beginner",
+    {n:"Back Squat or Hack Squat", ar:"سكوات خلفي أو هاك", sets:4, reps:"8–10", pace:"heavy", q:"hack squat machine form beginner",
      cue:"Whichever you can do with clean form. Depth to about parallel, chest up, knees out.",
      arc:"اللي تقدر تعمله بتقنية نظيفة. انزل لحد ما الفخذ يوازي الأرض تقريبًا، الصدر مرفوع، والركبة لبرا."},
-    {n:"Barbell Hip Thrust", ar:"هيب ثرست بالبار", sets:3, reps:"10–12", rest:90, q:"barbell hip thrust setup form",
+    {n:"Barbell Hip Thrust", ar:"هيب ثرست بالبار", sets:3, reps:"10–12", pace:"heavy", q:"barbell hip thrust setup form",
      cue:"Pad the bar, ribs down, full squeeze at the top.",
      arc:"حط حاجة طرية تحت البار، الضلوع لتحت، واعصر كامل فوق."},
-    {n:"Dumbbell Step-Up", ar:"طلوع على صندوق", sets:3, reps:"10 / leg", rest:75, q:"dumbbell step up form",
+    {n:"Dumbbell Step-Up", ar:"طلوع على صندوق", sets:3, reps:"10 / leg", pace:"legs", q:"dumbbell step up form",
      cue:"Box at knee height, drive through the top leg, don't push off the floor.",
      arc:"الصندوق في مستوى الركبة، اطلع بالرجل اللي فوق، وما تدفعش من الأرض."},
-    {n:"Lying Leg Curl", ar:"خلفي فخذ نايم", sets:3, reps:"12–15", rest:75, q:"lying leg curl form tutorial",
+    {n:"Lying Leg Curl", ar:"خلفي فخذ نايم", sets:3, reps:"12–15", pace:"legsIso", q:"lying leg curl form tutorial",
      cue:"Hips down on the pad, slow negative.",
      arc:"الحوض ملزوق في المسند، ونزول بطيء."},
-    {n:"Calf Raise (machine)", ar:"سمانة جهاز", sets:3, reps:"15–20", rest:60, q:"calf raise machine form",
+    {n:"Calf Raise (machine)", ar:"سمانة جهاز", sets:3, reps:"15–20", pace:"iso", q:"calf raise machine form",
      cue:"Full range, two-second pause at the top of the stretch.",
      arc:"مدى كامل، وقفة ثانيتين في نهاية الشد."},
-    {n:"Cable Crunch", ar:"كرنش كيبل", sets:3, reps:"12–15", rest:60, q:"cable crunch form tutorial",
+    {n:"Cable Crunch", ar:"كرنش كيبل", sets:3, reps:"12–15", pace:"core", q:"cable crunch form tutorial",
      cue:"Curl the ribs toward the hips, hips stay still.",
      arc:"اضم الضلوع ناحية الحوض، والحوض ثابت."}
    ],
    B:[
-    {n:"Front-Foot Elevated Split Squat", ar:"سكوات بلغاري بأرضية مرتفعة", sets:4, reps:"8–10 / leg", rest:90, q:"front foot elevated split squat form",
+    {n:"Front-Foot Elevated Split Squat", ar:"سكوات بلغاري بأرضية مرتفعة", sets:4, reps:"8–10 / leg", pace:"legs", q:"front foot elevated split squat form",
      cue:"Front foot on a small plate, straight torso, control the bottom.",
      arc:"الرجل اللي قدام على حاجة بسيطة، جسمك مستقيم، واتحكم في النزول."},
-    {n:"Romanian Deadlift (barbell)", ar:"ديدليفت روماني بالبار", sets:3, reps:"8–10", rest:120, q:"barbell romanian deadlift form",
+    {n:"Romanian Deadlift (barbell)", ar:"ديدليفت روماني بالبار", sets:3, reps:"8–10", pace:"heavy", q:"barbell romanian deadlift form",
      cue:"Hips back, bar on the thighs, flat back all the way.",
      arc:"الحوض لورا، البار على الفخذ، والضهر مستقيم طول الحركة."},
-    {n:"Leg Press (single leg)", ar:"ليج برس رجل واحدة", sets:3, reps:"10–12 / leg", rest:90, q:"single leg press form",
+    {n:"Leg Press (single leg)", ar:"ليج برس رجل واحدة", sets:3, reps:"10–12 / leg", pace:"legs", q:"single leg press form",
      cue:"Half the weight of the normal leg press, slow and even.",
      arc:"نص وزن الليج برس العادي، وبطيء ومتساوي."},
-    {n:"Seated Leg Curl (slow)", ar:"خلفي فخذ جلوس بطيء", sets:3, reps:"12–15", rest:75, q:"seated leg curl slow tempo",
+    {n:"Seated Leg Curl (slow)", ar:"خلفي فخذ جلوس بطيء", sets:3, reps:"12–15", pace:"legsIso", q:"seated leg curl slow tempo",
      cue:"Three seconds down, one second up.",
      arc:"٣ ثواني نزول وثانية طلوع."},
-    {n:"Standing Calf Raise (dumbbell)", ar:"سمانة واقف بالدمبل", sets:3, reps:"15–20", rest:60, q:"single leg calf raise dumbbell",
+    {n:"Standing Calf Raise (dumbbell)", ar:"سمانة واقف بالدمبل", sets:3, reps:"15–20", pace:"iso", q:"single leg calf raise dumbbell",
      cue:"One leg at a time if you can balance, hold something for support.",
      arc:"رجل واحدة لو تقدر توازن، وامسك في حاجة للاتزان."},
-    {n:"Hanging Leg Raise", ar:"رفع رجل معلق مستقيمة", sets:3, reps:"8–12", rest:60, q:"hanging straight leg raise form",
+    {n:"Hanging Leg Raise", ar:"رفع رجل معلق مستقيمة", sets:3, reps:"8–12", pace:"core", q:"hanging straight leg raise form",
      cue:"Straight legs if you can, no swing, control down.",
      arc:"رجل مستقيمة لو تقدر، من غير تزحلق، واتحكم في النزول."}
    ]}
 ];
+var PACE = {
+  heavy:[120,"A bigger lift. Give your breathing and technique time to recover.","حركة مركبة وحملها أعلى. خد وقت عشان نفسك يهدى وتثبت الحركة."],
+  pull:[120,"These low reps are hard at your current level. Rest so the next pull is clean.","عدّات قليلة بس صعبة في مستواك دلوقتي. ريّح عشان العقلة اللي بعدها تبقى نظيفة."],
+  moderate:[90,"Several muscles work here. Rest enough to keep the next set controlled.","أكتر من عضلة بتشتغل هنا. ريّح عشان تتحكم في المجموعة اللي بعدها."],
+  legs:[90,"Do both legs first, then recover your breathing and balance.","خلّص الرجلين الأول، وبعدها خد وقت عشان نفسك وتوازنك يرجعوا."],
+  assisted:[90,"This bodyweight move is still demanding. Use help if your reps get sloppy.","تمرين وزن الجسم هنا لسه مجهد. استخدم مساعدة لو الحركة مش مظبوطة."],
+  push:[75,"A shorter break works here if you can repeat clean reps without sagging.","راحة أقصر هنا لو قادر تكرر العدّات من غير ما الحوض ينزل."],
+  legsIso:[75,"One muscle group does most of the work. A short break helps keep the reps steady.","مجموعة عضلية واحدة بتعمل أغلب الشغل. راحة قصيرة تساعدك تثبّت العدّات."],
+  iso:[60,"Less whole-body fatigue. A minute is a starting point if your reps stay steady.","الإجهاد على الجسم أقل. ابدأ بدقيقة طول ما العدّات ثابتة."],
+  core:[60,"Recover enough to brace and control the next set without rushing.","ريّح لحد ما تقدر تشد بطنك وتتحكم في المجموعة اللي بعدها من غير استعجال."]
+};
+function gap(list,i){
+  var next=list[i+1]; if(!next) return null;
+  if(PACE[next.pace][0]===120) return [120,"Set up and recover before the next demanding lift.","جهّز التمرين اللي بعده وخد نفسك، عشان الحركة الجاية أصعب."];
+  if(PACE[list[i].pace][0]>=90 && PACE[next.pace][0]>=90) return [90,"Two demanding moves in a row. Give yourself time to recover and switch equipment.","تمرينين مجهدين ورا بعض. خد وقت تستعيد نفسك وتغيّر الأدوات."];
+  return [60,"Use this time to switch equipment and get ready. Take longer if needed.","استخدم الوقت ده عشان تغيّر الأدوات وتجهّز نفسك. زوّد لو محتاج."];
+}
 var PHASES = {1:"Foundation",2:"Foundation",3:"Building",4:"Building",5:"Building",6:"Peak",7:"Peak",8:"Deload"};
 var WEEKDAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 
 /* ---------------- state ---------------- */
 function load(){
   try { var r = localStorage.getItem(KEY); if(r) return JSON.parse(r); } catch(e){}
-  return {week:1, day:"d1", sets:{}, w:{}, done:{}};
+  return {week:1, day:"d1", sets:{}, w:{}, wSet:{}, done:{}};
 }
 var S = load();
+S.wSet = S.wSet || {};
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 
 function dayObj(id){ for(var i=0;i<D.length;i++) if(D[i].id===id) return D[i]; return D[0]; }
@@ -466,11 +502,15 @@ function renderTabs(){
   }
   $("tabs").innerHTML = h;
 }
+function restLine(kind,i,p,label,ar){
+  return '<div class="rest-line"><button type="button" class="tag rest rest-action" data-'+kind+'="'+i+'" aria-label="Start '+p[0]+' second '+esc(label.toLowerCase())+' timer">'+p[0]+'s<small>Start</small></button>'+
+    '<p><b>'+esc(label)+'</b> '+esc(p[1])+'<span class="ar" lang="ar" dir="rtl"><b>'+esc(ar)+'</b> '+esc(p[2])+'</span></p></div>';
+}
 function renderDay(){
   var d = dayObj(S.day), ex = exList();
   $("dayTitle").innerHTML = esc(d.name)+'<span class="ar">'+esc(d.ar)+' · '+esc(d.focus)+'</span>';
   var totalSets=0, restSum=0;
-  for(var i=0;i<ex.length;i++){ totalSets+=ex[i].sets; restSum+=ex[i].sets*ex[i].rest; }
+  for(var i=0;i<ex.length;i++){ totalSets+=ex[i].sets; restSum+=(ex[i].sets-1)*PACE[ex[i].pace][0] + (gap(ex,i)||[0])[0]; }
   var mins = Math.round((restSum + totalSets*40)/60);
   var doneToday = S.done[dayKey()];
   $("dayMeta").innerHTML = ex.length+' exercises · <b>'+totalSets+' sets</b> · about <b>'+mins+' min</b><br>'+
@@ -488,16 +528,19 @@ function renderDay(){
       '<div class="ex-t"><h3>'+esc(e.n)+'</h3><div class="ar">'+esc(e.ar)+'</div>'+
       '<div class="cue">'+esc(e.cue)+'<div class="ar">'+esc(e.arc)+'</div></div></div>'+
       '<div class="tag">'+e.sets+' × '+esc(e.reps)+'</div></div>'+
-      '<div class="sets">';
+      '<p class="setlog">Weight per set (kg) <span class="ar" lang="ar" dir="rtl">وزن كل مجموعة (كجم)</span></p><div class="sets">';
     for(var j=0;j<e.sets;j++){
-      h += '<button class="set'+(S.sets[sk(i,j)]?" on":"")+'" data-ex="'+i+'" data-set="'+j+'">'+(j+1)+'</button>';
+      var setKey=sk(i,j), checked=!!S.sets[setKey], setLabel='Set '+(j+1), weight=S.wSet[setKey];
+      h += '<div class="setrow"><span class="setnum"><span>'+setLabel+'</span><bdi lang="ar" dir="rtl">مجموعة '+String(j+1).replace(/[0-9]/g,function(c){ return '٠١٢٣٤٥٦٧٨٩'[Number(c)]; })+'</bdi></span>'+
+        '<label class="wt"><input type="text" inputmode="decimal" autocomplete="off" placeholder="kg" aria-label="'+esc(e.n)+' '+setLabel+' weight in kg" data-w="'+i+'" data-weight-set="'+j+'" value="'+esc(weight==null?"":weight)+'"></label>'+
+        '<button type="button" class="set'+(checked?" on":"")+'" aria-label="'+esc(e.n)+' '+setLabel+' complete" aria-pressed="'+checked+'" data-ex="'+i+'" data-set="'+j+'">✓</button></div>';
     }
-    h += '</div><div class="ex-f">'+
-      '<label class="wt">Weight <input type="text" inputmode="decimal" placeholder="kg" data-w="'+i+'" value="'+esc(S.w[wk(i)]||"")+'"></label>'+
-      '<div class="ex-r"><span class="tag rest" data-rest="'+i+'">Rest '+e.rest+'s</span>'+
+    var old=S.w[wk(i)], g=gap(ex,i);
+    h += '</div>'+(old!=null&&old!==""?'<p class="old-weight">Previous exercise entry: '+esc(old)+' kg (saved for reference; no set was assigned).<span class="ar" lang="ar" dir="rtl">وزن التمرين المسجل قبل التعديل، للرجوع إليه بس، من غير ما يتحط في أي مجموعة.</span></p>':'')+
+      '<div class="ex-f">'+restLine('rest',i,PACE[e.pace],'Between sets.','بين المجموعات.')+
+      (g?restLine('gap',i,g,'Next: '+ex[i+1].n+'.','بعده: '+ex[i+1].ar+'.'):'')+
       '<a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent(e.q)+'">'+
-      '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Watch technique</a></div>'+
-      '</div></div>';
+      '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Watch technique</a></div></div>';
   }
   $("exList").innerHTML = h;
   renderProgress();
@@ -537,75 +580,99 @@ function isSuggested(){
 }
 
 /* ---------------- timer ---------------- */
-var T = {id:null, left:0, total:0, name:""};
+var T = {id:null, left:0, total:0, name:"", deadline:0, transition:false, hide:null};
+var audioCtx;
+function prepareAudio(){
+  try{
+    var C = window.AudioContext||window.webkitAudioContext;
+    if(!audioCtx && C) audioCtx=new C();
+    if(audioCtx && audioCtx.state==="suspended") audioCtx.resume().catch(function(){});
+  }catch(e){}
+}
 function beep(){
   try{
-    var C = window.AudioContext||window.webkitAudioContext; if(!C) return;
-    var ctx = new C(); var o=ctx.createOscillator(), g=ctx.createGain();
-    o.connect(g); g.connect(ctx.destination); o.type="sine"; o.frequency.value=880;
-    g.gain.setValueAtTime(0.0001, ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime+0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime+0.9);
-    o.start(); o.stop(ctx.currentTime+0.95);
-    setTimeout(function(){ try{ctx.close();}catch(e){} }, 1200);
+    if(audioCtx){
+      var ctx=audioCtx, o=ctx.createOscillator(), g=ctx.createGain();
+      o.connect(g); g.connect(ctx.destination); o.type="sine"; o.frequency.value=880;
+      g.gain.setValueAtTime(0.0001,ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.25,ctx.currentTime+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+0.9);
+      o.start(); o.stop(ctx.currentTime+0.95);
+    }
   }catch(e){}
   try{ if(navigator.vibrate) navigator.vibrate([180,90,180]); }catch(e){}
 }
-function startTimer(sec, name){
-  T.total=sec; T.left=sec; T.name=name;
-  $("timer").classList.add("on"); $("timer").classList.remove("fin");
-  $("tName").innerHTML = "Rest · <b>"+esc(name)+"</b>";
-  paintTimer();
+function stopTimer(){
   if(T.id) clearInterval(T.id);
-  T.id = setInterval(tick, 1000);
+  if(T.hide) clearTimeout(T.hide);
+  T.id=null; T.hide=null;
+  $("timer").classList.remove("on","fin");
+}
+function showTimerLabel(){
+  $("tName").innerHTML=(T.transition?"Next exercise: ":"Between sets: ")+"<b>"+esc(T.name)+"</b>"+
+    '<span lang="ar" dir="rtl">'+(T.transition?"راحة قبل التمرين اللي بعده":"راحة بين المجموعات")+'</span>';
+}
+function startTimer(sec,name,transition){
+  stopTimer(); prepareAudio();
+  T.total=sec; T.left=sec; T.name=name; T.transition=transition; T.deadline=Date.now()+sec*1000;
+  $("timer").classList.add("on"); showTimerLabel(); paintTimer();
+  T.id=setInterval(tick,200);
 }
 function paintTimer(){
   var m=Math.floor(T.left/60), s=T.left%60;
-  $("tNum").innerHTML = (m>0? m+":"+String(s).padStart(2,"0") : String(s))+"<small>"+(m>0?"min":"sec")+"</small>";
-  $("tBar").style.width = (T.total? Math.round(T.left*100/T.total):0)+"%";
+  $("tNum").innerHTML=(m>0?m+":"+String(s).padStart(2,"0"):String(s))+"<small>"+(m>0?"min":"sec")+"</small>";
+  $("tBar").style.width=(T.total?Math.round(T.left*100/T.total):0)+"%";
 }
 function tick(){
-  T.left--;
-  if(T.left<=0){
+  T.left=Math.max(0,Math.ceil((T.deadline-Date.now())/1000));
+  paintTimer();
+  if(T.left===0){
     clearInterval(T.id); T.id=null;
     $("timer").classList.add("fin");
-    $("tNum").innerHTML = "0<small>sec</small>";
-    $("tName").innerHTML = "<b>Rest done</b> — next set";
-    $("tBar").style.width="0%";
-    beep();
-    setTimeout(function(){ if(!T.id) $("timer").classList.remove("on"); }, 12000);
-    return;
+    $("tName").innerHTML=T.transition?'<b>Ready for the next exercise</b><span lang="ar" dir="rtl">ابدأ التمرين اللي بعده</span>':'<b>Ready for the next set</b><span lang="ar" dir="rtl">ابدأ المجموعة اللي بعدها</span>';
+    beep(); T.hide=setTimeout(stopTimer,12000);
   }
-  paintTimer();
 }
-$("tSkip").addEventListener("click", function(){ if(T.id){clearInterval(T.id);T.id=null;} $("timer").classList.remove("on"); });
-$("tPlus").addEventListener("click", function(){ T.left+=15; T.total=Math.max(T.total,T.left); paintTimer(); if(!T.id){ T.id=setInterval(tick,1000); $("timer").classList.add("on"); $("timer").classList.remove("fin"); } });
+$("tSkip").addEventListener("click",stopTimer);
+$("tPlus").addEventListener("click",function(){
+  if(!T.id){ startTimer(15,T.name,T.transition); return; }
+  T.deadline+=15000; T.total+=15; tick();
+});
 
 /* ---------------- events ---------------- */
 document.addEventListener("click", function(ev){
-  var t=ev.target.closest ? ev.target.closest("[data-week],[data-day],[data-set],[data-rest]") : null;
+  var t=ev.target.closest ? ev.target.closest("[data-week],[data-day],[data-set],[data-rest],[data-gap]") : null;
   if(!t) return;
-  if(t.hasAttribute("data-week")){ S.week=parseInt(t.getAttribute("data-week"),10); save(); renderWeeks(); renderTabs(); renderDay(); renderStats(); return; }
-  if(t.hasAttribute("data-day")){ S.day=t.getAttribute("data-day"); save(); renderTabs(); renderDay(); return; }
-  if(t.hasAttribute("data-rest")){ var ei=parseInt(t.getAttribute("data-rest"),10); var e=exList()[ei]; startTimer(e.rest, e.n); return; }
+  if(t.hasAttribute("data-week")){ stopTimer(); S.week=parseInt(t.getAttribute("data-week"),10); save(); renderWeeks(); renderTabs(); renderDay(); renderStats(); return; }
+  if(t.hasAttribute("data-day")){ stopTimer(); S.day=t.getAttribute("data-day"); save(); renderTabs(); renderDay(); return; }
+  if(t.hasAttribute("data-rest")){ var e=exList()[Number(t.dataset.rest)]; startTimer(PACE[e.pace][0],e.n,false); return; }
+  if(t.hasAttribute("data-gap")){ var list=exList(), i=Number(t.dataset.gap); startTimer(gap(list,i)[0],list[i+1].n,true); return; }
   if(t.hasAttribute("data-set")){
     var ei2=parseInt(t.getAttribute("data-ex"),10), si=parseInt(t.getAttribute("data-set"),10);
     var key=sk(ei2,si), on=!S.sets[key];
     if(on) S.sets[key]=1; else delete S.sets[key];
     save();
     t.classList.toggle("on", on);
+    t.setAttribute("aria-pressed",String(on));
     var card=t.closest(".ex");
     var all=true; card.querySelectorAll(".set").forEach(function(b){ if(!b.classList.contains("on")) all=false; });
     card.classList.toggle("done", all);
     renderProgress(); renderTabs();
-    if(on){ var ex=exList()[ei2]; startTimer(ex.rest, ex.n); }
+    if(on){
+      var list=exList(), ex=list[ei2], transition=gap(list,ei2);
+      if(!all) startTimer(PACE[ex.pace][0],ex.n,false);
+      else if(transition) startTimer(transition[0],list[ei2+1].n,true);
+      else stopTimer();
+    }
     return;
   }
 });
 document.addEventListener("input", function(ev){
   var el=ev.target;
   if(el && el.hasAttribute && el.hasAttribute("data-w")){
-    S.w[wk(parseInt(el.getAttribute("data-w"),10))]=el.value; save();
+    var key=sk(Number(el.dataset.w),Number(el.dataset.weightSet));
+    if(el.value==="") delete S.wSet[key]; else S.wSet[key]=el.value;
+    save();
   }
 });
 $("resetDay").addEventListener("click", function(){
