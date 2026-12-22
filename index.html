@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="program-revision" content="per-set-rest-v2">
+<meta name="program-revision" content="per-set-rest-v3">
 <meta name="theme-color" content="#0b0e13">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0e13'/%3E%3Cpath d='M9 16.5l5 5 9-10' stroke='%2312b981' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -93,7 +93,7 @@ h1 .ar{display:block;font-size:clamp(15px,2.6vw,18px);color:var(--tx2);font-weig
 .tag{flex:0 0 auto;font-size:11.5px;color:var(--ac);background:rgba(18,185,129,.1);border:1px solid rgba(18,185,129,.25);
   border-radius:999px;padding:4px 10px;white-space:nowrap;font-weight:600}
 .tag.rest{color:var(--gold);background:rgba(231,211,174,.08);border-color:rgba(231,211,174,.22)}
-.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin-top:12px}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:8px;margin-top:12px}
 .setlog{margin:13px 0 0;font-size:12.5px;color:var(--tx2)}
 .setlog .ar,.old-weight .ar,.rest-line .ar,.rest-note .ar{display:block;color:var(--tx2);font-size:12px;text-align:left}
 .setrow{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px 6px;align-items:end;border:1px solid var(--line);background:#0f141b;border-radius:12px;padding:7px}
@@ -106,6 +106,24 @@ h1 .ar{display:block;font-size:clamp(15px,2.6vw,18px);color:var(--tx2);font-weig
 .wt input{width:100%;min-width:0;height:44px;background:#0d1218;border:1px solid var(--line2);color:var(--tx);border-radius:9px;padding:5px;font-size:16px;font-family:inherit;font-variant-numeric:tabular-nums}
 .wt input::placeholder{font-size:12px;color:var(--tx2)}
 .wt input:focus,.set:focus-visible,.rest-action:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+/* per-set rest chip */
+.rcell{grid-column:1/-1;margin-top:3px}
+.rlab{display:block;font-size:11.5px;color:var(--tx3);line-height:1.4}
+.rlab b{color:var(--gold);font-weight:650;font-variant-numeric:tabular-nums}
+.rlab .rar,.rchip .rar{display:block;color:#5f6b68;font-size:11px;margin-top:1px}
+.rchip{border-radius:9px;padding:6px 7px}
+.rchip.run{border:1px solid rgba(231,211,174,.32);background:rgba(231,211,174,.07)}
+.rchip.run .rt{display:flex;align-items:baseline;gap:5px}
+.rchip.run .rt b{font-size:19px;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.1}
+.rchip.run .rt small{font-size:9.5px;color:var(--tx3);letter-spacing:.09em;text-transform:uppercase}
+.rchip.fin{border:1px solid rgba(18,185,129,.38);background:rgba(18,185,129,.09)}
+.rchip.fin .rt{font-size:12.5px;color:var(--ac);font-weight:650}
+.rchip.fin .rt small{color:var(--tx2);font-weight:500;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin-left:4px}
+.rbar{height:3px;background:#1c242e;border-radius:3px;overflow:hidden;margin:5px 0 6px}
+.rbar i{display:block;height:100%;background:var(--gold);width:100%}
+.racts{display:flex;gap:5px}
+.racts button{flex:1;min-height:30px;border:1px solid var(--line2);background:#0f141b;color:var(--tx2);border-radius:7px;font-size:11px;font-family:inherit;cursor:pointer;padding:0 4px}
+.racts button:hover{color:var(--tx);border-color:var(--gold)}
 .old-weight{font-size:12px;color:var(--gold);margin:8px 0 0}
 .ex-f{display:grid;gap:10px;margin-top:12px}
 .rest-line{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:10px;color:var(--tx2);font-size:12.5px}
@@ -114,8 +132,6 @@ h1 .ar{display:block;font-size:clamp(15px,2.6vw,18px);color:var(--tx2);font-weig
 .rest-action:hover{border-color:var(--gold)}
 .rest-action small{display:block;color:inherit;font-size:10px;font-weight:500}
 .ex-f .vid{justify-self:start}
-.timer .tinfo{min-width:0;overflow-wrap:anywhere}
-.timer .tinfo [lang=ar]{display:block;color:var(--tx2);text-align:left}
 .rest-note a{color:var(--ac);text-underline-offset:3px}
 .vid{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--tx2);text-decoration:none;
   border:1px solid var(--line2);border-radius:10px;padding:8px 12px;transition:all .16s;background:#0f141b}
@@ -135,25 +151,6 @@ h1 .ar{display:block;font-size:clamp(15px,2.6vw,18px);color:var(--tx2);font-weig
 .btn:hover{color:var(--tx);border-color:#3a4552}
 .btn.pri{background:linear-gradient(180deg,var(--ac),var(--ac2));color:#04120c;border-color:transparent;font-weight:700}
 .btn.pri:hover{filter:brightness(1.06)}
-/* ---------- rest timer ---------- */
-.timer{
-  position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;width:min(520px,calc(100% - 28px));
-  background:rgba(16,21,28,.96);backdrop-filter:blur(14px);border:1px solid rgba(18,185,129,.35);
-  border-radius:18px;padding:13px 16px;display:none;align-items:center;gap:14px;
-  box-shadow:0 24px 60px -20px rgba(0,0,0,.9)
-}
-.timer.on{display:flex}
-.timer .num{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;min-width:74px}
-.timer .num small{font-size:11px;color:var(--tx3);font-weight:600;display:block;letter-spacing:.1em;text-transform:uppercase}
-.timer .tinfo{flex:1;font-size:12px;color:var(--tx3)}
-.timer .tinfo b{color:var(--tx2);font-weight:600}
-.timer .tbar{height:4px;background:#1c242e;border-radius:4px;overflow:hidden;margin-top:7px}
-.timer .tbar i{display:block;height:100%;background:var(--ac);width:100%}
-.timer button{border:1px solid var(--line2);background:#0f141b;color:var(--tx2);border-radius:10px;padding:9px 12px;
-  font-size:12px;cursor:pointer;font-family:inherit}
-.timer button:hover{color:var(--tx)}
-.timer.fin{border-color:rgba(231,211,174,.5)}
-.timer.fin .num{color:var(--gold)}
 /* ---------- notes / misc ---------- */
 .note{background:linear-gradient(180deg,#12171f,#0f141b);border:1px solid var(--line);border-radius:var(--rad);
   padding:16px;margin-top:16px;font-size:13px;color:var(--tx2);line-height:1.6}
@@ -179,9 +176,6 @@ h1 .ar{display:block;font-size:clamp(15px,2.6vw,18px);color:var(--tx2);font-weig
   .ex-r{margin-left:0;width:100%}
   .stats{grid-template-columns:1fr 1fr}
   header.top{flex-direction:column;gap:12px}
-  .timer{gap:8px;padding:10px}
-  .timer .num{min-width:60px;font-size:22px}
-  .timer button{padding:8px}
   .rest-line{gap:8px}
 }
 </style>
@@ -230,9 +224,9 @@ h1 .ar{display:block;font-size:clamp(15px,2.6vw,18px);color:var(--tx2);font-weig
   <ul>
     <li><b>Warm up 5–8 min:</b> 3 min easy cardio, then arm circles, shoulder dislocates with a band, hip circles, 10 slow bodyweight squats, 1 easy set of the first exercise.</li>
     <li><b>Reps in the range:</b> pick a weight where the last 2 reps are hard but your form stays clean. When you hit the top of the range on every set, add 2.5 kg (upper body) or 5 kg (lower body) next time. For bodyweight moves, add 1 rep per set, and move to the harder variation when you hit the top.</li>
-    <li class="rest-note"><b>Logging and rest:</b> Enter the weight for each set, then tap its check after lifting. The app times rest between sets, then switches to the next exercise after the final set. No timer after the last exercise.
-      <span class="ar" lang="ar" dir="rtl">اكتب وزن كل مجموعة، ولما تخلص علّم عليها. العداد بيحسب الراحة بين المجموعات، وبعد آخر مجموعة بيحسب الراحة للتمرين اللي بعده. مفيش عداد بعد آخر تمرين.</span></li>
-    <li class="rest-note"><b>Take extra time if you need it.</b> Tap +15s if your breathing or technique hasn't recovered. The gap between exercises includes setup; take extra time for warm-up sets when needed. For a one-sided exercise, do both sides before starting rest.
+    <li class="rest-note"><b>Rest belongs to each set:</b> enter the weight, then tap that set's check the moment you finish it. That set gets its own countdown for the rest that follows it, shown on its own row, and every set runs its own timer one after another. After the final set, the rest before the next exercise starts the same way. No timer after the last set of the session.
+      <span class="ar" lang="ar" dir="rtl">الراحة بقت لكل مجموعة لوحدها: اكتب الوزن، وأول ما تخلّص المجموعة علّم عليها. العداد بتاع راحتها يبدأ ويظهر على سطرها هي، وكل مجموعة ليها عدادها ورا بعض. بعد آخر مجموعة، راحة التمرين اللي بعده بتبدأ بنفس الطريقة. مفيش عداد بعد آخر مجموعة في التمرينة.</span></li>
+    <li class="rest-note"><b>Take extra time if you need it.</b> Every running countdown has +15s if your breathing or technique hasn't recovered, and Skip if you don't need it. The gap between exercises includes setup; take extra time for warm-up sets when needed. For a one-sided exercise, do both sides before starting rest.
       <span class="ar" lang="ar" dir="rtl">زوّد ١٥ ثانية لو نفسك لسه عالي أو الحركة مش مظبوطة. الراحة بين التمارين تشمل تجهيز الأدوات، وخد وقت زيادة لو محتاج مجموعات إحماء. في تمرين الناحية الواحدة، خلّص الناحيتين قبل الراحة.</span></li>
     <li class="rest-note">Evidence: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11349676/" target="_blank" rel="noopener">muscle growth review</a> · <a href="https://link.springer.com/article/10.1007/s40279-017-0788-x" target="_blank" rel="noopener">strength review</a>. The exercise-to-exercise times are practical starting points, not fixed research cutoffs.
       <span class="ar" lang="ar" dir="rtl">المصادر عن الراحة بين المجموعات. الأوقات بين التمارين مقترحة للتجهيز واستعادة النفس، مش أرقام ثابتة من الأبحاث.</span></li>
@@ -261,12 +255,6 @@ h1 .ar{display:block;font-size:clamp(15px,2.6vw,18px);color:var(--tx2);font-weig
 <div class="foot-note">Coach Mostafa Shelpaya · the answers you send me build the next block</div>
 </div>
 
-<div class="timer" id="timer">
-  <div class="num" id="tNum">60<small>sec</small></div>
-  <div class="tinfo"><div id="tName">Rest</div><div class="tbar"><i id="tBar"></i></div></div>
-  <button id="tPlus">+15s</button>
-  <button id="tSkip">Skip</button>
-</div>
 <script>
 (function(){
 "use strict";
@@ -462,10 +450,11 @@ var WEEKDAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Sat
 /* ---------------- state ---------------- */
 function load(){
   try { var r = localStorage.getItem(KEY); if(r) return JSON.parse(r); } catch(e){}
-  return {week:1, day:"d1", sets:{}, w:{}, wSet:{}, done:{}};
+  return {week:1, day:"d1", sets:{}, w:{}, wSet:{}, done:{}, rt:{}};
 }
 var S = load();
 S.wSet = S.wSet || {};
+S.rt = S.rt || {};
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 
 function dayObj(id){ for(var i=0;i<D.length;i++) if(D[i].id===id) return D[i]; return D[0]; }
@@ -503,7 +492,7 @@ function renderTabs(){
   $("tabs").innerHTML = h;
 }
 function restLine(kind,i,p,label,ar){
-  return '<div class="rest-line"><button type="button" class="tag rest rest-action" data-'+kind+'="'+i+'" aria-label="Start '+p[0]+' second '+esc(label.toLowerCase())+' timer">'+p[0]+'s<small>Start</small></button>'+
+  return '<div class="rest-line"><span class="tag rest">'+p[0]+'s</span>'+
     '<p><b>'+esc(label)+'</b> '+esc(p[1])+'<span class="ar" lang="ar" dir="rtl"><b>'+esc(ar)+'</b> '+esc(p[2])+'</span></p></div>';
 }
 function renderDay(){
@@ -533,7 +522,8 @@ function renderDay(){
       var setKey=sk(i,j), checked=!!S.sets[setKey], setLabel='Set '+(j+1), weight=S.wSet[setKey];
       h += '<div class="setrow"><span class="setnum"><span>'+setLabel+'</span><bdi lang="ar" dir="rtl">مجموعة '+String(j+1).replace(/[0-9]/g,function(c){ return '٠١٢٣٤٥٦٧٨٩'[Number(c)]; })+'</bdi></span>'+
         '<label class="wt"><input type="text" inputmode="decimal" autocomplete="off" placeholder="kg" aria-label="'+esc(e.n)+' '+setLabel+' weight in kg" data-w="'+i+'" data-weight-set="'+j+'" value="'+esc(weight==null?"":weight)+'"></label>'+
-        '<button type="button" class="set'+(checked?" on":"")+'" aria-label="'+esc(e.n)+' '+setLabel+' complete" aria-pressed="'+checked+'" data-ex="'+i+'" data-set="'+j+'">✓</button></div>';
+        '<button type="button" class="set'+(checked?" on":"")+'" aria-label="'+esc(e.n)+' '+setLabel+' complete" aria-pressed="'+checked+'" data-ex="'+i+'" data-set="'+j+'">✓</button>'+
+        '<div class="rcell" data-restcell="'+setKey+'">'+cellInner(setKey)+'</div></div>';
     }
     var old=S.w[wk(i)], g=gap(ex,i);
     h += '</div>'+(old!=null&&old!==""?'<p class="old-weight">Previous exercise entry: '+esc(old)+' kg (saved for reference; no set was assigned).<span class="ar" lang="ar" dir="rtl">وزن التمرين المسجل قبل التعديل، للرجوع إليه بس، من غير ما يتحط في أي مجموعة.</span></p>':'')+
@@ -579,8 +569,7 @@ function isSuggested(){
   return nextDayId() === S.day && !S.done[dayKey()];
 }
 
-/* ---------------- timer ---------------- */
-var T = {id:null, left:0, total:0, name:"", deadline:0, transition:false, hide:null};
+/* ---------------- rest: one countdown per set ---------------- */
 var audioCtx;
 function prepareAudio(){
   try{
@@ -602,68 +591,87 @@ function beep(){
   }catch(e){}
   try{ if(navigator.vibrate) navigator.vibrate([180,90,180]); }catch(e){}
 }
-function stopTimer(){
-  if(T.id) clearInterval(T.id);
-  if(T.hide) clearTimeout(T.hide);
-  T.id=null; T.hide=null;
-  $("timer").classList.remove("on","fin");
+function arNum(v){ return String(v).replace(/[0-9]/g,function(c){ return "٠١٢٣٤٥٦٧٨٩"[Number(c)]; }); }
+function fmtClock(sec){ sec=Math.max(0,Math.round(sec)); var m=Math.floor(sec/60), r=sec%60; return m+":"+String(r).padStart(2,"0"); }
+function restFor(list,ei,si){
+  var e=list[ei]; if(!e) return null;
+  if(si < e.sets-1) return {sec:PACE[e.pace][0], gap:false, next:null};
+  var g=gap(list,ei); if(!g) return null;
+  return {sec:g[0], gap:true, next:list[ei+1]};
 }
-function showTimerLabel(){
-  $("tName").innerHTML=(T.transition?"Next exercise: ":"Between sets: ")+"<b>"+esc(T.name)+"</b>"+
-    '<span lang="ar" dir="rtl">'+(T.transition?"راحة قبل التمرين اللي بعده":"راحة بين المجموعات")+'</span>';
-}
-function startTimer(sec,name,transition){
-  stopTimer(); prepareAudio();
-  T.total=sec; T.left=sec; T.name=name; T.transition=transition; T.deadline=Date.now()+sec*1000;
-  $("timer").classList.add("on"); showTimerLabel(); paintTimer();
-  T.id=setInterval(tick,200);
-}
-function paintTimer(){
-  var m=Math.floor(T.left/60), s=T.left%60;
-  $("tNum").innerHTML=(m>0?m+":"+String(s).padStart(2,"0"):String(s))+"<small>"+(m>0?"min":"sec")+"</small>";
-  $("tBar").style.width=(T.total?Math.round(T.left*100/T.total):0)+"%";
-}
-function tick(){
-  T.left=Math.max(0,Math.ceil((T.deadline-Date.now())/1000));
-  paintTimer();
-  if(T.left===0){
-    clearInterval(T.id); T.id=null;
-    $("timer").classList.add("fin");
-    $("tName").innerHTML=T.transition?'<b>Ready for the next exercise</b><span lang="ar" dir="rtl">ابدأ التمرين اللي بعده</span>':'<b>Ready for the next set</b><span lang="ar" dir="rtl">ابدأ المجموعة اللي بعدها</span>';
-    beep(); T.hide=setTimeout(stopTimer,12000);
+function cellInner(key){
+  var p=key.split("-"), ei=Number(p[2]), si=Number(p[3]);
+  var list=exList(), plan=restFor(list,ei,si), t=S.rt[key];
+  if(!plan) return '<span class="rlab">Last set of the session, no rest timer.<span class="rar" lang="ar" dir="rtl">آخر مجموعة في التمرينة، مفيش عداد بعدها.</span></span>';
+  if(!t){
+    var en = plan.gap ? ('Rest <b>'+fmtClock(plan.sec)+'</b> before '+esc(plan.next.n)) : ('Rest <b>'+fmtClock(plan.sec)+'</b> after this set');
+    var ar = plan.gap ? ('راحة '+arNum(fmtClock(plan.sec))+' قبل '+esc(plan.next.ar)) : ('راحة '+arNum(fmtClock(plan.sec))+' بعد المجموعة دي');
+    return '<span class="rlab">'+en+'<span class="rar" lang="ar" dir="rtl">'+ar+'</span></span>';
   }
+  if(t.fin) return '<div class="rchip fin"><span class="rt">Rest done<small>go</small></span><span class="rar" lang="ar" dir="rtl">الراحة خلصت، ابدأ</span></div>';
+  var left=Math.max(0,Math.ceil((t.end-Date.now())/1000));
+  var pct=t.dur ? Math.max(0,Math.min(100,Math.round(left*100/t.dur))) : 0;
+  return '<div class="rchip run"><div class="rt"><b>'+fmtClock(left)+'</b><small>left</small></div>'+
+    '<div class="rbar"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="racts"><button type="button" data-plus="'+key+'" aria-label="Add 15 seconds to this set rest">+15s</button>'+
+    '<button type="button" data-skip="'+key+'" aria-label="Skip this set rest">Skip</button></div>'+
+    '<span class="rar" lang="ar" dir="rtl">فاضل '+arNum(fmtClock(left))+'</span></div>';
 }
-$("tSkip").addEventListener("click",stopTimer);
-$("tPlus").addEventListener("click",function(){
-  if(!T.id){ startTimer(15,T.name,T.transition); return; }
-  T.deadline+=15000; T.total+=15; tick();
-});
+var rtLoop=null;
+function hasLiveRest(){ for(var k in S.rt){ if(!S.rt[k].fin) return true; } return false; }
+function startRtLoop(){ if(!rtLoop) rtLoop=setInterval(paintRests,250); }
+function paintCell(key){
+  var el=document.querySelector('[data-restcell="'+key+'"]');
+  if(el) el.innerHTML=cellInner(key);
+  return !!el;
+}
+function paintRests(){
+  var live=false;
+  for(var k in S.rt){
+    var t=S.rt[k]; if(t.fin) continue;
+    if(t.end-Date.now()<=0){
+      t.fin=1; save();
+      if(paintCell(k)) beep();
+    } else { live=true; paintCell(k); }
+  }
+  if(!live && rtLoop){ clearInterval(rtLoop); rtLoop=null; }
+}
 
 /* ---------------- events ---------------- */
 document.addEventListener("click", function(ev){
-  var t=ev.target.closest ? ev.target.closest("[data-week],[data-day],[data-set],[data-rest],[data-gap]") : null;
+  var t=ev.target.closest ? ev.target.closest("[data-week],[data-day],[data-set],[data-plus],[data-skip]") : null;
   if(!t) return;
-  if(t.hasAttribute("data-week")){ stopTimer(); S.week=parseInt(t.getAttribute("data-week"),10); save(); renderWeeks(); renderTabs(); renderDay(); renderStats(); return; }
-  if(t.hasAttribute("data-day")){ stopTimer(); S.day=t.getAttribute("data-day"); save(); renderTabs(); renderDay(); return; }
-  if(t.hasAttribute("data-rest")){ var e=exList()[Number(t.dataset.rest)]; startTimer(PACE[e.pace][0],e.n,false); return; }
-  if(t.hasAttribute("data-gap")){ var list=exList(), i=Number(t.dataset.gap); startTimer(gap(list,i)[0],list[i+1].n,true); return; }
+  if(t.hasAttribute("data-week")){ S.week=parseInt(t.getAttribute("data-week"),10); save(); renderWeeks(); renderTabs(); renderDay(); renderStats(); return; }
+  if(t.hasAttribute("data-day")){ S.day=t.getAttribute("data-day"); save(); renderTabs(); renderDay(); return; }
+  if(t.hasAttribute("data-plus")){
+    var pk=t.getAttribute("data-plus"), pr=S.rt[pk];
+    if(pr && !pr.fin){ pr.end+=15000; pr.dur+=15; save(); paintCell(pk); startRtLoop(); }
+    return;
+  }
+  if(t.hasAttribute("data-skip")){
+    var kk=t.getAttribute("data-skip");
+    if(S.rt[kk]){ delete S.rt[kk]; save(); paintCell(kk); }
+    return;
+  }
   if(t.hasAttribute("data-set")){
     var ei2=parseInt(t.getAttribute("data-ex"),10), si=parseInt(t.getAttribute("data-set"),10);
     var key=sk(ei2,si), on=!S.sets[key];
     if(on) S.sets[key]=1; else delete S.sets[key];
+    var plan=restFor(exList(),ei2,si);
+    if(on && plan){
+      S.rt[key]={end:Date.now()+plan.sec*1000, dur:plan.sec, gap:plan.gap?1:0};
+      prepareAudio(); startRtLoop();
+    } else {
+      delete S.rt[key];
+    }
     save();
     t.classList.toggle("on", on);
     t.setAttribute("aria-pressed",String(on));
     var card=t.closest(".ex");
     var all=true; card.querySelectorAll(".set").forEach(function(b){ if(!b.classList.contains("on")) all=false; });
     card.classList.toggle("done", all);
+    paintCell(key);
     renderProgress(); renderTabs();
-    if(on){
-      var list=exList(), ex=list[ei2], transition=gap(list,ei2);
-      if(!all) startTimer(PACE[ex.pace][0],ex.n,false);
-      else if(transition) startTimer(transition[0],list[ei2+1].n,true);
-      else stopTimer();
-    }
     return;
   }
 });
@@ -677,7 +685,7 @@ document.addEventListener("input", function(ev){
 });
 $("resetDay").addEventListener("click", function(){
   var ex=exList();
-  for(var i=0;i<ex.length;i++) for(var j=0;j<ex[i].sets;j++) delete S.sets[sk(i,j)];
+  for(var i=0;i<ex.length;i++) for(var j=0;j<ex[i].sets;j++){ delete S.sets[sk(i,j)]; delete S.rt[sk(i,j)]; }
   delete S.done[dayKey()]; save(); renderTabs(); renderDay(); renderStats();
 });
 $("finishDay").addEventListener("click", function(){
@@ -688,6 +696,7 @@ $("finishDay").addEventListener("click", function(){
 });
 
 renderWeeks(); renderTabs(); renderDay(); renderStats();
+if(hasLiveRest()) startRtLoop();
 })();
 </script>
 </body>
