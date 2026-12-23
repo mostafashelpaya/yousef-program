@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="program-revision" content="per-set-rest-v3">
+<meta name="program-revision" content="stopwatch-rest-v2">
 <meta name="theme-color" content="#0b0e13">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0e13'/%3E%3Cpath d='M9 16.5l5 5 9-10' stroke='%2312b981' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -178,6 +178,42 @@ h1 .ar{display:block;font-size:clamp(15px,2.6vw,18px);color:var(--tx2);font-weig
   header.top{flex-direction:column;gap:12px}
   .rest-line{gap:8px}
 }
+</style>
+
+<style>
+/* ---------- stopwatch rest control (v2) ---------- */
+.sets{align-items:start}
+.rtc{border:1px solid var(--line);background:linear-gradient(180deg,#10161d,#0b1015);border-radius:11px;
+  padding:8px 9px 7px;box-shadow:inset 0 1px 0 rgba(255,255,255,.045);font-variant-numeric:tabular-nums}
+.rtc .head{display:flex;align-items:center;gap:5px;color:#7d8a88}
+.rtc .head .k{font-size:8px;letter-spacing:.18em;text-transform:uppercase;font-weight:650}
+.rtc .head .plan{margin-left:auto;font-size:9px;color:var(--tx3);white-space:nowrap}
+.rtc .head .plan b{color:var(--gold);font-weight:650}
+.rtc .dig{display:flex;align-items:baseline;gap:1px;margin:3px 0 6px}
+.rtc .dig b{font-size:27px;font-weight:600;letter-spacing:-.03em;color:#f6f8f7;line-height:1;font-variant-numeric:tabular-nums}
+.rtc .dig .col{font-size:25px;color:var(--gold);line-height:1;transform:translateY(-2px)}
+.rtc .dig small{font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:#7d8a88;margin-left:5px}
+.rtc .ticks{display:flex;gap:2px;margin-bottom:7px}
+.rtc .ticks i{flex:1;height:7px;border-radius:1.5px;background:linear-gradient(180deg,#f3e4c6,#d8bd8c)}
+.rtc .ticks i.off{background:rgba(255,255,255,.085)}
+.rtc .acts{display:flex;align-items:center;gap:5px}
+.rtc .acts .s15,.rtc .acts .sk{flex:1;min-width:0;height:27px;border-radius:8px;border:1px solid var(--line2);
+  background:#0f141b;color:var(--tx2);font-size:10.5px;font-family:inherit;cursor:pointer;padding:0}
+.rtc .acts .s15:hover,.rtc .acts .sk:hover{color:var(--tx);border-color:var(--gold)}
+.rtc .acts .pp{flex:0 0 auto;width:33px;height:33px;border-radius:50%;border:0;
+  background:linear-gradient(180deg,#f5e8cf,#dcc197);color:#241d11;display:grid;place-items:center;padding:0;
+  cursor:pointer;box-shadow:0 7px 16px -7px rgba(231,211,174,.55)}
+.rtc .rar{margin-top:6px}
+.rtc.paused{border-color:rgba(231,211,174,.26)}
+.rtc.paused .dig b{color:#aeb8b3}
+.rtc.paused .dig .col{color:#8d7f66}
+.rtc.paused .ticks i{background:#57503f}
+.rtc.paused .acts .pp{background:linear-gradient(180deg,#e7d3ae,#c9ae82)}
+.rtc.fin{border-color:rgba(18,185,129,.38);background:rgba(18,185,129,.07)}
+.rtc.fin .dig{margin:5px 0 4px}
+.rtc.fin .dig b{font-size:15px;color:var(--ac);letter-spacing:0}
+.rtc.fin .head .plan b{color:var(--ac)}
+@media(max-width:640px){.rtc .acts .pp{width:34px;height:34px}}
 </style>
 </head>
 <body>
@@ -599,6 +635,10 @@ function restFor(list,ei,si){
   var g=gap(list,ei); if(!g) return null;
   return {sec:g[0], gap:true, next:list[ei+1]};
 }
+
+var RT_CLOCK = '<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.4V12l3.2 2.1"/></svg>';
+var RT_PAUSE = '<svg width="11" height="12" viewBox="0 0 10 12" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="3.3" height="12" rx="1.2"/><rect x="6.7" y="0" width="3.3" height="12" rx="1.2"/></svg>';
+var RT_PLAY = '<svg width="11" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.6 1.5 10 6l-7.4 4.5z"/></svg>';
 function cellInner(key){
   var p=key.split("-"), ei=Number(p[2]), si=Number(p[3]);
   var list=exList(), plan=restFor(list,ei,si), t=S.rt[key];
@@ -608,14 +648,25 @@ function cellInner(key){
     var ar = plan.gap ? ('راحة '+arNum(fmtClock(plan.sec))+' قبل '+esc(plan.next.ar)) : ('راحة '+arNum(fmtClock(plan.sec))+' بعد المجموعة دي');
     return '<span class="rlab">'+en+'<span class="rar" lang="ar" dir="rtl">'+ar+'</span></span>';
   }
-  if(t.fin) return '<div class="rchip fin"><span class="rt">Rest done<small>go</small></span><span class="rar" lang="ar" dir="rtl">الراحة خلصت، ابدأ</span></div>';
-  var left=Math.max(0,Math.ceil((t.end-Date.now())/1000));
-  var pct=t.dur ? Math.max(0,Math.min(100,Math.round(left*100/t.dur))) : 0;
-  return '<div class="rchip run"><div class="rt"><b>'+fmtClock(left)+'</b><small>left</small></div>'+
-    '<div class="rbar"><i style="width:'+pct+'%"></i></div>'+
-    '<div class="racts"><button type="button" data-plus="'+key+'" aria-label="Add 15 seconds to this set rest">+15s</button>'+
-    '<button type="button" data-skip="'+key+'" aria-label="Skip this set rest">Skip</button></div>'+
-    '<span class="rar" lang="ar" dir="rtl">فاضل '+arNum(fmtClock(left))+'</span></div>';
+  if(t.fin) return '<div class="rtc fin"><div class="head">'+RT_CLOCK+'<span class="k">rest done</span><span class="plan"><b>go</b></span></div>'+
+    '<div class="dig"><b>Rest done</b><small>go</small></div>'+
+    '<span class="rar" lang="ar" dir="rtl">الراحة خلصت، ابدأ</span></div>';
+  var paused = !!t.pause;
+  var left = paused ? Math.max(0, Math.round(t.pause)) : Math.max(0, Math.ceil((t.end - Date.now())/1000));
+  var dur = t.dur || plan.sec || 60;
+  var TN = 18, ton = Math.max(0, Math.min(TN, Math.round(TN*left/dur))), tk = '';
+  for(var ti=0; ti<TN; ti++){ tk += '<i'+(ti<ton?'':' class="off"')+'></i>'; }
+  var mm = Math.floor(left/60), ss = left%60;
+  return '<div class="rtc'+(paused?' paused':'')+'">'+
+    '<div class="head">'+RT_CLOCK+'<span class="k">timer</span><span class="plan"><b>'+fmtClock(plan.sec)+'</b> planned</span></div>'+
+    '<div class="dig"><b>'+mm+'</b><span class="col">:</span><b>'+String(ss).padStart(2,"0")+'</b><small>'+(paused?'paused':'left')+'</small></div>'+
+    '<div class="ticks">'+tk+'</div>'+
+    '<div class="acts">'+
+      '<button class="s15" type="button" data-plus="'+key+'" aria-label="Add 15 seconds to this set rest">+15s</button>'+
+      '<button class="pp" type="button" data-pause="'+key+'" aria-pressed="'+(paused?'true':'false')+'" aria-label="'+(paused?'Resume':'Pause')+' this set rest">'+(paused?RT_PLAY:RT_PAUSE)+'</button>'+
+      '<button class="sk" type="button" data-skip="'+key+'" aria-label="Skip this set rest">Skip</button>'+
+    '</div>'+
+    '<span class="rar" lang="ar" dir="rtl">'+(paused?('واقف على '+arNum(fmtClock(left))):('فاضل '+arNum(fmtClock(left))))+'</span></div>';
 }
 var rtLoop=null;
 function hasLiveRest(){ for(var k in S.rt){ if(!S.rt[k].fin) return true; } return false; }
@@ -626,26 +677,40 @@ function paintCell(key){
   return !!el;
 }
 function paintRests(){
-  var live=false;
+  var live = false;
   for(var k in S.rt){
-    var t=S.rt[k]; if(t.fin) continue;
-    if(t.end-Date.now()<=0){
-      t.fin=1; save();
-      if(paintCell(k)) beep();
-    } else { live=true; paintCell(k); }
+    var t = S.rt[k]; if(t.fin) continue;
+    if(!t.pause && t.end - Date.now() <= 0){ t.fin = 1; delete t.shown; save(); if(paintCell(k)) beep(); }
+    else {
+      if(!t.pause) live = true;
+      var now = t.pause ? Math.round(t.pause) : Math.max(0, Math.ceil((t.end - Date.now())/1000));
+      if(t.shown !== now){ t.shown = now; paintCell(k); }
+    }
   }
-  if(!live && rtLoop){ clearInterval(rtLoop); rtLoop=null; }
+  if(!live && rtLoop){ clearInterval(rtLoop); rtLoop = null; }
 }
 
 /* ---------------- events ---------------- */
 document.addEventListener("click", function(ev){
-  var t=ev.target.closest ? ev.target.closest("[data-week],[data-day],[data-set],[data-plus],[data-skip]") : null;
+  var t=ev.target.closest ? ev.target.closest("[data-week],[data-day],[data-set],[data-plus],[data-skip],[data-pause]") : null;
   if(!t) return;
   if(t.hasAttribute("data-week")){ S.week=parseInt(t.getAttribute("data-week"),10); save(); renderWeeks(); renderTabs(); renderDay(); renderStats(); return; }
   if(t.hasAttribute("data-day")){ S.day=t.getAttribute("data-day"); save(); renderTabs(); renderDay(); return; }
   if(t.hasAttribute("data-plus")){
-    var pk=t.getAttribute("data-plus"), pr=S.rt[pk];
-    if(pr && !pr.fin){ pr.end+=15000; pr.dur+=15; save(); paintCell(pk); startRtLoop(); }
+    var pk = t.getAttribute("data-plus"), pr = S.rt[pk];
+    if(pr && !pr.fin){
+      if(pr.pause) pr.pause += 15; else pr.end += 15000;
+      pr.dur = (pr.dur || 0) + 15; delete pr.shown; save(); paintCell(pk); startRtLoop();
+    }
+    return;
+  }
+  if(t.hasAttribute("data-pause")){
+    var kp = t.getAttribute("data-pause"), pp = S.rt[kp];
+    if(pp && !pp.fin){
+      if(pp.pause){ pp.end = Date.now() + Math.round(pp.pause)*1000; delete pp.pause; startRtLoop(); }
+      else { pp.pause = Math.max(0, Math.ceil((pp.end - Date.now())/1000)); }
+      delete pp.shown; save(); paintCell(kp);
+    }
     return;
   }
   if(t.hasAttribute("data-skip")){
