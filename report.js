@@ -29,11 +29,12 @@
 
   /* Once a day: proves the page was opened, so a missed session is never confused
      with a client who never looked at his program. */
+  var OPEN_KEY = 'ms_report_open_v1_' + cfg.c;
   function pingOpen() {
-    var today = dayKey(), seen = ls('ms_report_open_v1') || '';
+    var today = dayKey(), seen = ls(OPEN_KEY) || '';
     if (seen === today) return;
     send({ kind: 'open', date: today });
-    lsSet('ms_report_open_v1', today);
+    lsSet(OPEN_KEY, today);
   }
 
   /* A finished session. On a page with a tracker, the tracker's own done-map is the
