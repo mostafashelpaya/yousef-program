@@ -393,7 +393,7 @@ function renderHome() {
     const m = dayMeta(d, wi);
     const done = dayDone(wi, d);
     const n = m.ex.length;
-    const when = d.fixed ? d.when : 'Your choice';
+    const when = d.fixed ? d.when : (m.when && m.when !== d.when ? m.when : 'Your choice');
     daysHtml += '<button class="day' + (done ? ' done' : '') + '" data-go="#/w' + wk.n + '/' + d.id + '" style="animation-delay:' + (idx * 45) + 'ms">' +
       '<div class="num"><b>' + d.num + '</b><span>Day</span></div>' +
       '<div class="body"><b>' + esc(m.en) + '</b>' + ar(m.ar) +
