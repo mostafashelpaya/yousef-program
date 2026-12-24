@@ -4,7 +4,7 @@
   var EP = 'https://script.google.com/macros/s/AKfycbwGrE68OCtVH4y_fxwP_O2dC_PhKBIeTlWA1W6WgLYWWPOBCb6aixoKlKwhWRHygHCi/exec';
   var PAGES = {
     '/mahmoud-program/':      { c: 'cli-mahmoud',      k: '3980ad08a61562270439676a29724f7e',  ui: true,  tracker: 'ms_mahmoud_v2' },
-    '/yousef-program/':       { c: 'cli-yousef-saad',  k: 'e0135294f08e6e43e0d9cad0e42b1dc6',  ui: false, tracker: null },
+    '/yousef-program/':       { c: 'cli-yousef-saad',  k: 'e0135294f08e6e43e0d9cad0e42b1dc6',  ui: false, tracker: 'ms_yousef_v1' },
     '/fathy-program/':        { c: 'cli-fathy',        k: '9af6b63842c131519203f5010284d965',  ui: true,  tracker: null },
     '/karim-program/':        { c: 'cli-karim',        k: '2c5f88c409bb867b40bb86279f879f65',  ui: true,  tracker: null },
     '/yousef-ahmad-program/': { c: 'cli-yousef-ahmad', k: '710f319c04bfc280388d38b02b4cf1a6',  ui: true,  tracker: null }
