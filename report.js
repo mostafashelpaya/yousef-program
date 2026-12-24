@@ -63,21 +63,28 @@
     reportDone(m ? Number(m[1]) : 0, m ? m[2] : hit, sets ? sets + ' sets logged' : '');
   }
 
-  /* ---------- the small panel the client sees ---------- */
+  /* ---------- the small panel the client sees ----------
+     English first, Arabic underneath: his rule for anything a client reads. */
   function ui() {
     if (!cfg.ui) return;
     var css = document.createElement('style');
     css.textContent =
       '.rp-bar{position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:8px;font-family:inherit}' +
-      '.rp-btn{appearance:none;border:1px solid rgba(18,185,129,.55);background:#0f1a17;color:#8ef0c9;border-radius:999px;padding:10px 14px;font-size:13px;line-height:1;cursor:pointer}' +
+      '.rp-btn{appearance:none;border:1px solid rgba(18,185,129,.55);background:#0f1a17;color:#8ef0c9;border-radius:14px;padding:8px 13px;font-size:12.5px;line-height:1.25;cursor:pointer;text-align:center}' +
       '.rp-btn:active{transform:translateY(1px)}' +
-      '.rp-panel{position:fixed;right:14px;bottom:64px;z-index:9999;width:min(300px,calc(100vw - 28px));background:#0f1418;border:1px solid rgba(18,185,129,.35);border-radius:14px;padding:14px;color:#e8efec;font-size:13px;box-shadow:0 18px 40px rgba(0,0,0,.45)}' +
+      '.rp-btn .rp-ar{display:block;font-size:11.5px;color:#5fd3a8;margin-top:2px}' +
+      '.rp-panel{position:fixed;right:14px;bottom:70px;z-index:9999;width:min(320px,calc(100vw - 28px));background:#0f1418;border:1px solid rgba(18,185,129,.35);border-radius:14px;padding:14px;color:#e8efec;font-size:13px;box-shadow:0 18px 40px rgba(0,0,0,.45)}' +
       '.rp-panel[hidden]{display:none}' +
-      '.rp-panel label{display:block;margin:8px 0 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8fa39b}' +
+      '.rp-panel .rp-h{font-size:14px;font-weight:600}' +
+      '.rp-panel .rp-h .rp-ar{display:block;font-size:12.5px;font-weight:400;color:#9fc4b6;margin-top:2px}' +
+      '.rp-panel label{display:block;margin:10px 0 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8fa39b}' +
+      '.rp-panel label .rp-ar{display:block;letter-spacing:0;text-transform:none;font-size:12px;margin-top:1px}' +
       '.rp-panel input,.rp-panel textarea{width:100%;box-sizing:border-box;background:#0b1013;border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#e8efec;padding:8px;font-family:inherit;font-size:13px}' +
       '.rp-panel .rp-row{display:flex;gap:8px;margin-top:12px}' +
-      '.rp-panel .rp-send{flex:1;background:#12b981;border:0;border-radius:8px;color:#04150f;font-weight:600;padding:10px;cursor:pointer}' +
-      '.rp-panel .rp-cancel{background:none;border:1px solid rgba(255,255,255,.16);border-radius:8px;color:#cfdad6;padding:10px 12px;cursor:pointer}' +
+      '.rp-panel .rp-send{flex:1;background:#12b981;border:0;border-radius:8px;color:#04150f;font-weight:600;padding:9px;cursor:pointer;line-height:1.25}' +
+      '.rp-panel .rp-send .rp-ar{display:block;font-weight:400;font-size:11.5px}' +
+      '.rp-panel .rp-cancel{background:none;border:1px solid rgba(255,255,255,.16);border-radius:8px;color:#cfdad6;padding:9px 12px;cursor:pointer;line-height:1.25}' +
+      '.rp-panel .rp-cancel .rp-ar{display:block;font-size:11.5px}' +
       '.rp-note{margin-top:8px;font-size:12px;color:#8fa39b;min-height:14px}';
     document.head.appendChild(css);
 
@@ -86,22 +93,25 @@
     var bDone = document.createElement('button');
     bDone.className = 'rp-btn';
     bDone.type = 'button';
-    bDone.textContent = 'خلصت السيشن ✓';
+    bDone.innerHTML = 'Session done<span class="rp-ar" dir="rtl" lang="ar">خلصت السيشن</span>';
     var bChk = document.createElement('button');
     bChk.className = 'rp-btn';
     bChk.type = 'button';
-    bChk.textContent = 'متابعة / Check-in';
+    bChk.innerHTML = 'Check-in<span class="rp-ar" dir="rtl" lang="ar">متابعة</span>';
     bar.appendChild(bDone);
     bar.appendChild(bChk);
 
     var panel = document.createElement('div');
     panel.className = 'rp-panel';
     panel.hidden = true;
-    panel.innerHTML = '<strong>متابعة للكوتش</strong>' +
-      '<label for="rp-w">الوزن (كجم)</label><input id="rp-w" inputmode="decimal" placeholder="98">' +
-      '<label for="rp-n">حاجة تحب تقولها</label><textarea id="rp-n" rows="2" placeholder="النوم، الأكل، أي حاجة"></textarea>' +
-      '<div class="rp-row"><button type="button" class="rp-send" id="rp-send">ابعت</button>' +
-      '<button type="button" class="rp-cancel" id="rp-cancel">إلغاء</button></div>' +
+    panel.innerHTML =
+      '<div class="rp-h">Check-in for your coach<span class="rp-ar" dir="rtl" lang="ar">متابعة للكوتش</span></div>' +
+      '<label for="rp-w">Weight (kg)<span class="rp-ar" dir="rtl" lang="ar">الوزن (كجم)</span></label>' +
+      '<input id="rp-w" inputmode="decimal" placeholder="98">' +
+      '<label for="rp-n">Anything to tell him<span class="rp-ar" dir="rtl" lang="ar">أي حاجة تحب تقولها</span></label>' +
+      '<textarea id="rp-n" rows="2" placeholder="Sleep, food, how you feel"></textarea>' +
+      '<div class="rp-row"><button type="button" class="rp-send" id="rp-send">Send<span class="rp-ar" dir="rtl" lang="ar">ابعت</span></button>' +
+      '<button type="button" class="rp-cancel" id="rp-cancel">Cancel<span class="rp-ar" dir="rtl" lang="ar">إلغاء</span></button></div>' +
       '<div class="rp-note" id="rp-note"></div>';
 
     document.body.appendChild(bar);
@@ -109,8 +119,8 @@
 
     bDone.addEventListener('click', function () {
       reportDone(0, '', '');
-      bDone.textContent = 'اتسجلت ✓';
-      setTimeout(function () { bDone.textContent = 'خلصت السيشن ✓'; }, 2200);
+      bDone.innerHTML = 'Saved<span class="rp-ar" dir="rtl" lang="ar">اتسجلت</span>';
+      setTimeout(function () { bDone.innerHTML = 'Session done<span class="rp-ar" dir="rtl" lang="ar">خلصت السيشن</span>'; }, 2200);
     });
     bChk.addEventListener('click', function () { panel.hidden = !panel.hidden; });
     panel.querySelector('#rp-cancel').addEventListener('click', function () { panel.hidden = true; });
@@ -118,12 +128,12 @@
       var w = (panel.querySelector('#rp-w').value || '').trim();
       var n = (panel.querySelector('#rp-n').value || '').trim();
       var note = panel.querySelector('#rp-note');
-      if (!w && !n) { note.textContent = 'اكتب الوزن أو حاجة تقولها.'; return; }
+      if (!w && !n) { note.textContent = 'Add a weight or a line first. اكتب الوزن أو سطر الأول.'; return; }
       send({ kind: 'checkin', date: dayKey(), weight: w, note: n });
-      note.textContent = 'وصلت للكوتش.';
+      note.textContent = 'Sent to your coach. وصلت للكوتش.';
       panel.querySelector('#rp-w').value = '';
       panel.querySelector('#rp-n').value = '';
-      setTimeout(function () { panel.hidden = true; note.textContent = ''; }, 1400);
+      setTimeout(function () { panel.hidden = true; note.textContent = ''; }, 1600);
     });
   }
 
