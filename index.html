@@ -22,7 +22,7 @@
 html,body{margin:0;padding:0}
 body{
   background:
-    radial-gradient(1100px 520px at 50% -10%, rgba(18,185,129,.10), transparent 60%),
+    radial-gradient(1100px 520px at 50% -10%, rgba(194,169,127,.10), transparent 60%),
     radial-gradient(700px 420px at 100% 0%, rgba(231,211,174,.05), transparent 55%),
     var(--bg);
   color:var(--tx);
@@ -55,7 +55,7 @@ h1 .ar{display:block;font-size:clamp(15px,2.6vw,18px);color:var(--tx2);font-weig
 }
 .wk small{display:block;font-size:10px;color:var(--tx3);font-weight:600;letter-spacing:.08em}
 .wk:hover{border-color:var(--line2);color:var(--tx)}
-.wk.on{background:linear-gradient(180deg,rgba(18,185,129,.16),rgba(18,185,129,.06));border-color:rgba(18,185,129,.55);color:var(--tx)}
+.wk.on{background:linear-gradient(180deg,rgba(194,169,127,.16),rgba(194,169,127,.06));border-color:rgba(194,169,127,.55);color:var(--tx)}
 .wk.on small{color:var(--ac)}
 /* ---------- day tabs ---------- */
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 22px}
@@ -69,7 +69,7 @@ h1 .ar{display:block;font-size:clamp(15px,2.6vw,18px);color:var(--tx2);font-weig
 .tab .a{font-size:12px;color:var(--tx3);margin-top:1px}
 .tab .bar{height:3px;border-radius:3px;background:#1d2530;margin-top:9px;overflow:hidden}
 .tab .bar i{display:block;height:100%;width:0;background:var(--ac);border-radius:3px;transition:width .3s}
-.tab.on{background:linear-gradient(180deg,#161d26,#11161d);border-color:rgba(18,185,129,.45);box-shadow:0 0 0 1px rgba(18,185,129,.12)}
+.tab.on{background:linear-gradient(180deg,#161d26,#11161d);border-color:rgba(194,169,127,.45);box-shadow:0 0 0 1px rgba(194,169,127,.12)}
 /* ---------- session head ---------- */
 .shead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 0 14px}
 .shead h2{margin:0;font-size:20px;letter-spacing:-.01em;font-weight:640}
@@ -82,7 +82,7 @@ h1 .ar{display:block;font-size:clamp(15px,2.6vw,18px);color:var(--tx2);font-weig
   border:1px solid var(--line);border-radius:var(--rad);padding:16px;margin-bottom:12px;box-shadow:var(--sh);
   transition:border-color .2s,opacity .2s
 }
-.ex.done{border-color:rgba(18,185,129,.32)}
+.ex.done{border-color:rgba(194,169,127,.32)}
 .ex-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .ex-i{font-size:11px;color:var(--tx3);font-weight:700;letter-spacing:.1em;min-width:22px;padding-top:3px}
 .ex-t{flex:1;min-width:0}
@@ -90,7 +90,7 @@ h1 .ar{display:block;font-size:clamp(15px,2.6vw,18px);color:var(--tx2);font-weig
 .ex-t .ar{font-size:13px;color:var(--tx2);margin-top:2px}
 .ex-t .cue{font-size:12.5px;color:var(--tx3);margin-top:7px;line-height:1.5}
 .ex-t .cue .ar{color:#6f7c79;font-size:12px}
-.tag{flex:0 0 auto;font-size:11.5px;color:var(--ac);background:rgba(18,185,129,.1);border:1px solid rgba(18,185,129,.25);
+.tag{flex:0 0 auto;font-size:11.5px;color:var(--ac);background:rgba(194,169,127,.1);border:1px solid rgba(194,169,127,.25);
   border-radius:999px;padding:4px 10px;white-space:nowrap;font-weight:600}
 .tag.rest{color:var(--gold);background:rgba(231,211,174,.08);border-color:rgba(231,211,174,.22)}
 .sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:8px;margin-top:12px}
@@ -116,7 +116,7 @@ h1 .ar{display:block;font-size:clamp(15px,2.6vw,18px);color:var(--tx2);font-weig
 .rchip.run .rt{display:flex;align-items:baseline;gap:5px}
 .rchip.run .rt b{font-size:19px;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.1}
 .rchip.run .rt small{font-size:9.5px;color:var(--tx3);letter-spacing:.09em;text-transform:uppercase}
-.rchip.fin{border:1px solid rgba(18,185,129,.38);background:rgba(18,185,129,.09)}
+.rchip.fin{border:1px solid rgba(194,169,127,.38);background:rgba(194,169,127,.09)}
 .rchip.fin .rt{font-size:12.5px;color:var(--ac);font-weight:650}
 .rchip.fin .rt small{color:var(--tx2);font-weight:500;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin-left:4px}
 .rbar{height:3px;background:#1c242e;border-radius:3px;overflow:hidden;margin:5px 0 6px}
@@ -135,7 +135,7 @@ h1 .ar{display:block;font-size:clamp(15px,2.6vw,18px);color:var(--tx2);font-weig
 .rest-note a{color:var(--ac);text-underline-offset:3px}
 .vid{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--tx2);text-decoration:none;
   border:1px solid var(--line2);border-radius:10px;padding:8px 12px;transition:all .16s;background:#14110d}
-.vid:hover{color:var(--tx);border-color:rgba(18,185,129,.5);background:rgba(18,185,129,.07)}
+.vid:hover{color:var(--tx);border-color:rgba(194,169,127,.5);background:rgba(194,169,127,.07)}
 .vid svg{opacity:.85}
 /* ---------- footer bar ---------- */
 .foot{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap;
@@ -209,7 +209,7 @@ h1 .ar{display:block;font-size:clamp(15px,2.6vw,18px);color:var(--tx2);font-weig
 .rtc.paused .dig .col{color:#8d7f66}
 .rtc.paused .ticks i{background:#57503f}
 .rtc.paused .acts .pp{background:linear-gradient(180deg,#e7d3ae,#c9ae82)}
-.rtc.fin{border-color:rgba(18,185,129,.38);background:rgba(18,185,129,.07)}
+.rtc.fin{border-color:rgba(194,169,127,.38);background:rgba(194,169,127,.07)}
 .rtc.fin .dig{margin:5px 0 4px}
 .rtc.fin .dig b{font-size:15px;color:var(--ac);letter-spacing:0}
 .rtc.fin .head .plan b{color:var(--ac)}
