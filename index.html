@@ -486,7 +486,7 @@ var WEEKDAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Sat
 
 /* ---------------- state ---------------- */
 function load(){
-  try { var r = localStorage.getItem(KEY); if(r) return JSON.parse(r); } catch(e){}
+  try { var r = localStorage.getItem(KEY); if(r){ var p = JSON.parse(r); p.week = null; p.day = null; return p; } } catch(e){}
   return {week:null, day:null, sets:{}, w:{}, wSet:{}, done:{}, rt:{}};
 }
 var S = load();
@@ -828,7 +828,7 @@ body{background:#100e0b!important}
   --tx:#f1f4f3; --tx2:#ccd1cf; --tx3:#9ba4a1;
   --ac:#12b981; --ac2:#5ceeb8; --gold:#5ceeb8;
 }
-html,body{background:#0b0e13}
+html,body{background:#0b0e13!important}
 body{font-family:'InterProgram',Inter,-apple-system,"Helvetica Neue",sans-serif;color:#f1f4f3}
 .ar,.ar *{font-family:"SF Arabic","Geeza Pro","Noto Sans Arabic",'InterProgram',sans-serif}
 h1,h2,.brand,h2.card-title,.wk,.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:300;letter-spacing:-.02em}
