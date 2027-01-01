@@ -228,6 +228,7 @@ h1 .ar{display:block;font-size:clamp(15px,2.6vw,18px);color:var(--tx2);font-weig
   <div class="pill" id="weekPill">Week <b id="weekNum">1</b> · <span id="variantName">A</span> · <span id="phaseName">Foundation</span></div>
 </header>
 
+<div class="crumbs" id="crumbs"></div>
 <div class="weeks" id="weeks"></div>
 <div class="tabs" id="tabs"></div>
 
@@ -486,7 +487,7 @@ var WEEKDAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Sat
 /* ---------------- state ---------------- */
 function load(){
   try { var r = localStorage.getItem(KEY); if(r) return JSON.parse(r); } catch(e){}
-  return {week:1, day:"d1", sets:{}, w:{}, wSet:{}, done:{}, rt:{}};
+  return {week:null, day:null, sets:{}, w:{}, wSet:{}, done:{}, rt:{}};
 }
 var S = load();
 S.wSet = S.wSet || {};
@@ -510,14 +511,39 @@ function dayDonePct(d){
   return total ? Math.round(on*100/total) : 0;
 }
 
+function renderCrumbs(){
+  var c = document.getElementById("crumbs");
+  if(!c) return;
+  if(S.week == null){ c.innerHTML = '<span class="step">Step 1</span>Choose your week<span class="ar">\u0627\u062e\u062a\u0627\u0631 \u0627\u0644\u0623\u0633\u0628\u0648\u0639</span>'; return; }
+  if(S.day == null){
+    c.innerHTML = '<button type="button" class="back" data-go="weeks">\u2039 All weeks</button>'
+      + '<span class="step">Step 2</span>Week ' + S.week + '<span class="ar">\u0627\u062e\u062a\u0627\u0631 \u0627\u0644\u064a\u0648\u0645</span>';
+    return;
+  }
+  var dn = S.day;
+  for(var ci=0; ci<D.length; ci++){ if(D[ci].id === S.day) dn = D[ci].name; }
+  c.innerHTML = '<button type="button" class="back" data-go="weeks">\u2039 All weeks</button>'
+    + '<button type="button" class="back" data-go="days">\u2039 Days</button>'
+    + 'Week ' + S.week + ' \u00b7 ' + dn;
+}
+
 function renderWeeks(){
   var h="";
   for(var i=1;i<=8;i++){
     h += '<button class="wk'+(i===S.week?" on":"")+'" data-week="'+i+'">Week '+i+'<small>'+(i%2?"A":"B")+' · '+PHASES[i]+'</small></button>';
   }
   $("weeks").innerHTML = h;
+  var wEl = $("weeks");
+  if(wEl){ wEl.classList.toggle("chooser", S.week == null); wEl.hidden = (S.week != null); }
+  if($("weekPill")){
+    $("weekPill").hidden = (S.week == null);
+    if(S.week != null && $("weekNum")){ $("weekNum").textContent = S.week; if($("variantName")) $("variantName").textContent = variant(); }
+  }
+  renderCrumbs();
 }
 function renderTabs(){
+  if(S.week == null){ $("tabs").innerHTML = ""; $("tabs").hidden = true; renderCrumbs(); return; }
+  $("tabs").hidden = (S.day != null);
   var h="";
   for(var i=0;i<D.length;i++){
     var d=D[i], p=dayDonePct(d);
@@ -532,6 +558,17 @@ function restLine(kind,i,p,label,ar){
     '<p><b>'+esc(label)+'</b> '+esc(p[1])+'<span class="ar" lang="ar" dir="rtl"><b>'+esc(ar)+'</b> '+esc(p[2])+'</span></p></div>';
 }
 function renderDay(){
+  var shEl = document.querySelector(".shead");
+  if(S.week == null || S.day == null){
+    var lEl = $("exList");
+    if(lEl){ lEl.innerHTML = ""; lEl.hidden = true; }
+    if(shEl) shEl.hidden = true;
+    renderCrumbs();
+    return;
+  }
+  if($("exList")) $("exList").hidden = false;
+  if(shEl) shEl.hidden = false;
+  renderCrumbs();
   var d = dayObj(S.day), ex = exList();
   $("dayTitle").innerHTML = esc(d.name)+'<span class="ar">'+esc(d.ar)+' · '+esc(d.focus)+'</span>';
   var totalSets=0, restSum=0;
@@ -740,6 +777,16 @@ document.addEventListener("click", function(ev){
     return;
   }
 });
+document.addEventListener("click", function(ev){
+  var t = ev.target && ev.target.closest ? ev.target.closest("[data-week],[data-go]") : null;
+  if(!t) return;
+  if(t.hasAttribute("data-week")){ S.day = null; try{save();}catch(e){} return; }
+  var go = t.getAttribute("data-go");
+  if(go === "weeks"){ S.week = null; S.day = null; }
+  else if(go === "days"){ S.day = null; }
+  try{save();}catch(e){}
+  renderWeeks(); renderTabs(); renderDay(); if(window.renderStats) renderStats();
+}, true);
 document.addEventListener("input", function(ev){
   var el=ev.target;
   if(el && el.hasAttribute && el.hasAttribute("data-w")){
@@ -770,6 +817,35 @@ if(hasLiveRest()) startRtLoop();
 body{background:#100e0b!important}
 .rp-bar{background:#100e0b!important;border-top:1px solid rgba(226,192,138,.20)!important;box-shadow:0 -10px 24px rgba(0,0,0,.45)!important}
 .rp-bar button,.rp-bar button *,.rp-btn,.rp-btn *{color:#e8d3ab!important;-webkit-text-fill-color:#e8d3ab!important;border-color:rgba(226,192,138,.35)!important;background:transparent!important}
+
+/* ---------- Coach's site identity: the same fonts, colours and rhythm as
+   mostafashelpaya.github.io/coaching. Remove this block to go back. ---------- */
+@font-face{font-family:'Instrument Serif';src:url('https://mostafashelpaya.github.io/coaching/InstrumentSerif-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'InterProgram';src:url('https://mostafashelpaya.github.io/coaching/Inter-var.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+:root{
+  --bg:#0b0e13; --bg2:#0f141b; --card:#10151d; --card2:#121922;
+  --line:rgba(241,244,243,.14); --line2:rgba(241,244,243,.26);
+  --tx:#f1f4f3; --tx2:#ccd1cf; --tx3:#9ba4a1;
+  --ac:#12b981; --ac2:#5ceeb8; --gold:#5ceeb8;
+}
+html,body{background:#0b0e13}
+body{font-family:'InterProgram',Inter,-apple-system,"Helvetica Neue",sans-serif;color:#f1f4f3}
+.ar,.ar *{font-family:"SF Arabic","Geeza Pro","Noto Sans Arabic",'InterProgram',sans-serif}
+h1,h2,.brand,h2.card-title,.wk,.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:300;letter-spacing:-.02em}
+h1{letter-spacing:-.035em}
+.kicker{color:#5ceeb8;letter-spacing:.2em}
+
+/* ---------- three steps: weeks, then days, then exercises ---------- */
+[hidden]{display:none!important}
+.crumbs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 12px;font-size:12px;color:var(--tx3);line-height:1.5}
+.crumbs .step{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:600}
+.crumbs .ar{font-size:12.5px;color:var(--tx3)}
+.crumbs .back{border:1px solid var(--line);background:var(--card);color:var(--tx2);border-radius:999px;padding:5px 11px;font-family:inherit;font-size:12px;cursor:pointer}
+.crumbs .back:hover{border-color:var(--line2);color:var(--tx)}
+.weeks.chooser{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible;padding:4px 0 16px}
+.weeks.chooser .wk{flex:none;padding:14px 15px;font-size:15px;text-align:left}
+.weeks.chooser .wk small{margin-top:6px}
+@media(min-width:640px){.weeks.chooser{grid-template-columns:repeat(3,1fr)}}
 </style>
 </body>
 </html>
